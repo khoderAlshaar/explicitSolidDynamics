@@ -60,6 +60,7 @@ int main(int argc, char *argv[])
         x.oldTime();
         xF.oldTime();
         xN.oldTime();
+        uN.oldTime();
 
         forAll(RKstages, stage)
         {
@@ -78,18 +79,18 @@ int main(int argc, char *argv[])
         xN = 0.5*(xN.oldTime() + xN);
 
         #include "updateVariables.H"
-
+         uN = xN - XN;
         if (runTime.outputTime())
         {
-            uN = xN - XN;
+           
             uN.write();
 
-            u = x - C;
-            u.write();
+            // u = x - C;
+            // u.write();
 
 
-            p = model.pressure();
-            p.write();
+            // p = model.pressure();
+            // p.write();
 
             P.write();
 
@@ -99,50 +100,149 @@ int main(int argc, char *argv[])
 
             sigmaEq.write();
 
-            lm.write();
+            // lm.write();
         }
 
 
         // Compute and check residuals
         // Define tolerance for residuals
-    const volVectorField diffLm = lm - lm.oldTime();
-    const volTensorField diffP = P - P.oldTime();
+    // const volVectorField diffLm = (lm - lm.oldTime())/rho;
+    // const volTensorField diffP = P - P.oldTime();
 
-    // Number of cells
-    const scalar N = diffLm.internalField().size();
+    // // Number of cells
+    // const scalar N = diffLm.internalField().size();
 
-    const scalar L2norm_lm =
-    Foam::sqrt
-    (
-        Foam::gSum
-        (
-            DimensionedField<scalar, volMesh>
+    // const scalar L2norm_lm =
+    // Foam::sqrt
+    // (
+    //     Foam::gSum
+    //     (
+    //         DimensionedField<scalar, volMesh>
+    //         (
+    //             Foam::magSqr(diffLm.internalField())
+    //         )
+
+    //     )/N
+    // );
+    // const scalar L2norm_P =
+    // Foam::sqrt
+    // (
+    //     Foam::gSum
+    //     (
+    //         DimensionedField<scalar, volMesh>
+    //         (
+    //             Foam::magSqr(diffP.internalField())
+    //         )
+
+    //     )/N
+    // );
+// const volVectorField dLm = lm - lm.oldTime();
+
+// const scalar L2_lm =
+//     Foam::sqrt
+//     (
+//         Foam::gSum
+//         (
+//             DimensionedField<scalar, volMesh>
+//             (
+//                 Foam::magSqr(dLm.internalField())
+//             )
+//         )
+//     );
+
+// const scalar L2_lm_ref =
+//     Foam::sqrt
+//     (
+//         Foam::gSum
+//         (
+//             DimensionedField<scalar, volMesh>
+//             (
+//                 Foam::magSqr(lm.internalField())
+//             )
+//         )
+//     ) + SMALL;
+
+// const scalar relL2_lm = L2_lm / L2_lm_ref;
+//---------------------------------------------------------
+            const volVectorField diffLm
             (
-                Foam::magSqr(diffLm.internalField())
-            )
+                "lmDifference", lm - lm.oldTime()
+            );
+                        const vectorField& diffLmI = diffLm;
 
-        )/N
-    );
-    const scalar L2norm_P =
-    Foam::sqrt
-    (
-        Foam::gSum
-        (
-            DimensionedField<scalar, volMesh>
+            const scalar L2_lm = Foam::sqrt(gAverage(magSqr(diffLmI)));
+//---------------------------------------------------------
+            const pointVectorField diffuN
             (
-                Foam::magSqr(diffP.internalField())
-            )
+                "uNDifference", uN - uN.oldTime()
+            );
+                        const vectorField& diffuNI = diffuN;
 
-        )/N
-    );
+            const scalar L2_uN = Foam::sqrt(gAverage(magSqr(diffuNI)));
+//---------------------------------------------------------
+            const volTensorField diffP
+            (
+                "PDifference", P - P.oldTime()
+            );
+                        const tensorField& diffPI = diffP;
+
+            const scalar L2_P = Foam::sqrt(gAverage(magSqr(diffPI)));
+// const scalar L2_uN_ref =
+//     Foam::sqrt
+//     (
+//         Foam::gSum
+//         (
+//             DimensionedField<scalar, pointMesh>
+//             (
+//                 Foam::magSqr(uN.internalField())
+//             )
+//         )
+//     ) + SMALL;
+
+// const scalar relL2_uN = L2_uN / L2_uN_ref;
+
+//---------------------------------------------------------
+// const volTensorField dP = P - P.oldTime();
+
+// const scalar L2_P =
+//     Foam::sqrt
+//     (
+//         Foam::gSum
+//         (
+//             DimensionedField<scalar, volMesh>
+//             (
+//                 Foam::magSqr(dP.internalField())
+//             )
+//         )
+//     );
+
+// const scalar L2_P_ref =
+//     Foam::sqrt
+//     (
+//         Foam::gSum
+//         (
+//             DimensionedField<scalar, volMesh>
+//             (
+//                 Foam::magSqr(P.internalField())
+//             )
+//         )
+//     ) + SMALL;
+
+// const scalar relL2_P = L2_P / L2_P_ref;
 
 
-
-
-    Info<< "linear momentum L2 Residual: "
-        << Foam::log10(max(L2norm_lm, SMALL)) << endl
+    // Info<< "linear momentum L2 Residual: "
+    //     << Foam::log10(max(L2norm_lm, SMALL)) << endl
+    //     << "stress L2 Residual: "
+    //     << Foam::log10(max(L2norm_P, SMALL)) << endl
+    //     << endl;
+        
+    Info<< "displacement L2 Residual: "
+        << L2_uN<< endl
         << "stress L2 Residual: "
-        << Foam::log10(max(L2norm_P, SMALL)) << endl
+        << L2_P<< endl
+        << "linear momentum L2 Residual: "
+        << L2_lm<< endl
         << endl;
         // Info<< "Simulation completed = "
         //     << (runTime.value()/runTime.endTime().value())*100 << "%" << endl;

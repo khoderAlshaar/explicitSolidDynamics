@@ -166,7 +166,7 @@ public:
             //- Reconstruction of a volVectorField to surfaceVectorField
             void reconstruct
             (
-                GeometricField<vector, fvPatchField, volMesh>&,
+                const GeometricField<vector, fvPatchField, volMesh>&,
                 const GeometricField<tensor, fvPatchField, volMesh>&,
                 GeometricField<vector, fvsPatchField, surfaceMesh>&,
                 GeometricField<vector, fvsPatchField, surfaceMesh>&

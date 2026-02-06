@@ -253,11 +253,10 @@ bool Foam::solidPointDisplacement::read(const dictionary& dict)
 bool Foam::solidPointDisplacement::write()
 {
     // return false;
-        if (Pstream::master())
-    {
+
          writeData();
 
-    }
+    
 
     return true;
 }

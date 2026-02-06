@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N beam_503_cfl05
+#PBS -q regular
+#PBS -l place=pack
+#PBS -l select=1:ncpus=1:mpiprocs=1
+#PBS -j oe
+#PBS -V
+#PBS -o log.out
+
+cd $PBS_O_WORKDIR
+
+# Source OpenFOAM
+source $WM_PROJECT_DIR/etc/bashrc
+
+# # Force OpenFOAM's OpenMPI
+# export PATH=$WM_THIRD_PARTY_DIR/platforms/linux64Gcc/openmpi-1.10.7/bin:$PATH
+# export LD_LIBRARY_PATH=$WM_THIRD_PARTY_DIR/platforms/linux64Gcc/openmpi-1.10.7/lib:$LD_LIBRARY_PATH
+
+
+
+cat $PBS_NODEFILE > ./pbsnodes
+PROCS1=$(cat $PBS_NODEFILE | wc -l)
+
+
+./Allrun

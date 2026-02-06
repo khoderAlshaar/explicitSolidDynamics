@@ -157,8 +157,10 @@ void gradientSchemes::distanceMatrix
         {
             if (mesh_.boundary()[patchID].coupled())
             {
-                tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
-                const vectorField& X_nei = tmp_X_nei();
+                const vectorField X_nei
+                (
+                  X_.boundaryField()[patchID].patchNeighbourField()
+                );
 
                 forAll(mesh_.boundary()[patchID], facei)
                 {
@@ -176,6 +178,7 @@ void gradientSchemes::distanceMatrix
 
     U.primitiveFieldRef() = inv(U.internalField());
 }
+
 
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -300,11 +303,15 @@ volVectorField gradientSchemes::gradient
         {
             if (mesh_.boundary()[patchID].coupled())
             {
-                tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
-                const vectorField& X_nei = tmp_X_nei();
+                const vectorField X_nei
+                (
+                  X_.boundaryField()[patchID].patchNeighbourField()
+                );
 
-                tmp<scalarField> tmp_U_nei = U.boundaryField()[patchID].patchNeighbourField();
-                const scalarField& U_nei = tmp_U_nei();
+                const scalarField U_nei
+                (
+                  U.boundaryField()[patchID].patchNeighbourField()
+                );
 
                 forAll(mesh_.boundary()[patchID], facei)
                 {
@@ -326,7 +333,6 @@ volVectorField gradientSchemes::gradient
 
     return Ugrad;
 }
-
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -396,6 +402,7 @@ volTensorField gradientSchemes::gradient
 
     return Ugrad;
 }
+
 
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
@@ -626,18 +633,50 @@ void gradientSchemes::reconstruct
         {
             continue;
         }
-        forAll(mesh_.boundaryMesh()[patchID],facei)
+        
+        else if (mesh_.boundary()[patchID].coupled())
         {
-            const label& bCellID =
-                mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
-            U.boundaryFieldRef()[patchID][facei] =
-                U[bCellID] + ( Ugrad[bCellID]
-              & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+               
+            tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& X_nei = tmp_X_nei();
 
-            Um.boundaryFieldRef()[patchID][facei] =
-                U[bCellID] + ( Ugrad[bCellID]
-              & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+            tmp<scalarField> tmp_U_nei = U.boundaryField()[patchID].patchNeighbourField();
+            const scalarField& U_nei = tmp_U_nei();
+           
+            tmp<vectorField> tmp_Ugrad_nei = Ugrad.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& Ugrad_nei = tmp_Ugrad_nei();
+
+            forAll(mesh_.boundary()[patchID], facei)
+            {
+                const label& bCellID =
+                    mesh_.boundaryMesh()[patchID].faceCells()[facei];
+
+                Up.boundaryFieldRef()[patchID][facei] =
+                    U_nei[facei] + ( Ugrad_nei[facei]
+                    & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+
+                Um.boundaryFieldRef()[patchID][facei] =
+                    U[bCellID] + ( Ugrad[bCellID]
+                    & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+            }
+        }
+        else
+        {
+            forAll(mesh_.boundaryMesh()[patchID],facei)
+            {
+                const label& bCellID =
+                    mesh_.boundaryMesh()[patchID].faceCells()[facei];
+
+               //!this is a buge from original code
+                // U.boundaryFieldRef()[patchID][facei] =
+                //     U[bCellID] + ( Ugrad[bCellID]
+                // & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+
+                Um.boundaryFieldRef()[patchID][facei] =
+                    U[bCellID] + ( Ugrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+            }
         }
     }
 }
@@ -647,7 +686,7 @@ void gradientSchemes::reconstruct
 
 void gradientSchemes::reconstruct
 (
-    GeometricField<vector, fvPatchField, volMesh>& U,
+    const GeometricField<vector, fvPatchField, volMesh>& U,
     const GeometricField<tensor, fvPatchField, volMesh>& Ugrad,
     GeometricField<vector, fvsPatchField, surfaceMesh>& Um,
     GeometricField<vector, fvsPatchField, surfaceMesh>& Up
@@ -669,14 +708,45 @@ void gradientSchemes::reconstruct
         {
             continue;
         }
-        forAll(mesh_.boundaryMesh()[patchID], facei)
+        
+        else if (mesh_.boundary()[patchID].coupled())
         {
-            const label& bCellID =
-                mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
-            Um.boundaryFieldRef()[patchID][facei] =
-                U[bCellID] + (Ugrad[bCellID]
-              & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+               
+            tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& X_nei = tmp_X_nei();
+
+            tmp<vectorField> tmp_U_nei = U.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& U_nei = tmp_U_nei();
+           
+            tmp<tensorField> tmp_Ugrad_nei = Ugrad.boundaryField()[patchID].patchNeighbourField();
+            const tensorField& Ugrad_nei = tmp_Ugrad_nei();
+
+            forAll(mesh_.boundary()[patchID], facei)
+            {
+                const label& bCellID =
+                    mesh_.boundaryMesh()[patchID].faceCells()[facei];
+
+                Up.boundaryFieldRef()[patchID][facei] =
+                    U_nei[facei] + ( Ugrad_nei[facei]
+                    & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+
+                Um.boundaryFieldRef()[patchID][facei] =
+                    U[bCellID] + ( Ugrad[bCellID]
+                    & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+            }
+        }
+        else
+        {
+            forAll(mesh_.boundaryMesh()[patchID], facei)
+            {
+                const label& bCellID =
+                    mesh_.boundaryMesh()[patchID].faceCells()[facei];
+
+                Um.boundaryFieldRef()[patchID][facei] =
+                    U[bCellID] + (Ugrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+            }
         }
     }
 }
@@ -760,6 +830,76 @@ void gradientSchemes::reconstruct
         {
             continue;
         }
+        
+ 
+        else if (mesh_.boundary()[patchID].coupled())
+        {
+
+               
+            tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& X_nei = tmp_X_nei();
+
+            tmp<vectorField> tmp_Ux_nei = Ux.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& Ux_nei = tmp_Ux_nei();
+
+            tmp<vectorField> tmp_Uy_nei = Uy.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& Uy_nei = tmp_Uy_nei();
+            
+            tmp<vectorField> tmp_Uz_nei = Uz.boundaryField()[patchID].patchNeighbourField();
+            const vectorField& Uz_nei = tmp_Uz_nei();
+           
+            tmp<tensorField> tmp_Ugradx_nei = UxGrad.boundaryField()[patchID].patchNeighbourField();
+            const tensorField& UxGrad_nei = tmp_Ugradx_nei();
+           
+            tmp<tensorField> tmp_Ugrady_nei = UyGrad.boundaryField()[patchID].patchNeighbourField();
+            const tensorField& UyGrad_nei = tmp_Ugrady_nei();
+           
+            tmp<tensorField> tmp_Ugradz_nei = UzGrad.boundaryField()[patchID].patchNeighbourField();
+            const tensorField& UzGrad_nei = tmp_Ugradz_nei();
+
+            forAll(mesh_.boundary()[patchID], facei)
+            {
+                const label& bCellID =
+                    mesh_.boundaryMesh()[patchID].faceCells()[facei];
+
+
+                const vector& reconsX_nei =
+                    Ux_nei[facei] + (UxGrad_nei[facei]
+                & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+
+                const vector& reconsY_nei =
+                    Uy_nei[facei] + (UyGrad_nei[facei]
+                & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+
+                const vector& reconsZ_nei =
+                    Uz_nei[facei] + (UzGrad_nei[facei]
+                & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+
+
+                Up.boundaryFieldRef()[patchID][facei] =
+                    tensor(reconsX_nei, reconsY_nei, reconsZ_nei);
+                //-----------------------------------------------------
+                const vector& reconsX =
+                    Ux[bCellID] + (UxGrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+
+                const vector& reconsY =
+                    Uy[bCellID] + (UyGrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+
+                const vector& reconsZ =
+                    Uz[bCellID] + (UzGrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+
+                // U.boundaryFieldRef()[patchID][facei] =
+                //     tensor(reconsX, reconsY, reconsZ);
+
+                Um.boundaryFieldRef()[patchID][facei] =
+                    tensor(reconsX, reconsY, reconsZ);
+                
+            }
+        }
+
         forAll(mesh_.boundaryMesh()[patchID], facei)
         {
             const label& bCellID =
@@ -777,8 +917,8 @@ void gradientSchemes::reconstruct
                 Uz[bCellID] + (UzGrad[bCellID]
               & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
 
-            U.boundaryFieldRef()[patchID][facei] =
-                tensor(reconsX, reconsY, reconsZ);
+            // U.boundaryFieldRef()[patchID][facei] =
+            //     tensor(reconsX, reconsY, reconsZ);
 
             Um.boundaryFieldRef()[patchID][facei] =
                 tensor(reconsX, reconsY, reconsZ);

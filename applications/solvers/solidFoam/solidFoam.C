@@ -84,6 +84,8 @@ int main(int argc, char *argv[])
             uN = xN - XN;
             uN.write();
 
+            P.write();
+
             p = model.pressure();
             p.write();
         }

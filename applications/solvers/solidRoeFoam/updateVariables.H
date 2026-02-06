@@ -17,14 +17,14 @@ grad.gradient(F, FxGrad, FyGrad, FzGrad);
 
 
 // Reconstruction
-// grad.reconstruct(lm, lmGrad, lm_M, lm_P);
-// grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P);
-// grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P);
+grad.reconstruct(lm, lmGrad, lm_M, lm_P);
+grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P);
+grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P);
 
 
-grad.reconstruct(lm, lmGrad, lm_M, lm_P, phi_lm);
-grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P, phi_P);
-grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P, phi_F);
+// grad.reconstruct(lm, lmGrad, lm_M, lm_P, phi_lm);
+// grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P, phi_P);
+// grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P, phi_F);
 
 // this is being updated for the boundary conditions requiermant
 t_M = P_M & N;

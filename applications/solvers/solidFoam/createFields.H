@@ -166,7 +166,7 @@ volScalarField Up_time = (model.Up()/mech.stretch()).ref();
 Info << "Creating fields for gradient ..." << endl;
 
 // Gradient class
-gradientSchemes grad(mesh);
+gradientSchemes grad(mesh,runTime);
 
 // Gradient of cell linear momentum
 volTensorField lmGrad = grad.gradient(lm);

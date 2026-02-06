@@ -15,8 +15,9 @@ cd ../schemes
 ./compile
 
 
-cd ../solidRoeFoam
+cd ../../applications/solvers/solidRoeFoam
 ./compile
+
 
 cd ../../utilities/initialConditions
 ./compile

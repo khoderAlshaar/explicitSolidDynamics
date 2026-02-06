@@ -1,0 +1,58 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  6
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+solidFlux solidRoeFlux;
+ddtSchemes
+{
+    default               none;
+}
+
+gradSchemes
+{
+    default              none;
+    leastSquares               leastSquares;
+}
+
+divSchemes
+{
+    default               none;
+}
+
+laplacianSchemes
+{
+    // default               Gauss linear uncorrected;
+        default               none;
+	
+}
+
+interpolationSchemes
+{
+    // default               linear;
+    // reconstruct(P)       vanLeer 1; 
+    // reconstruct(F)       vanLeer 1; 
+    // reconstruct(lm)      vanLeer 1; 
+    interpolate(F)  linear;
+    interpolate(Us) linear;
+    interpolate(Up) linear;
+}
+
+snGradSchemes
+{
+    default               uncorrected;
+}
+
+
+// ************************************************************************* //

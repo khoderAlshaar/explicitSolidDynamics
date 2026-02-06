@@ -1,0 +1,9 @@
+
+solidFlux/solidFlux.C
+
+solidFlux/solidRoeFlux/solidRoeFlux.C
+
+solidNumericFlux/solidNumericFlux.C
+
+
+LIB = $(FOAM_USER_LIBBIN)/libSolidDynamicsFlux

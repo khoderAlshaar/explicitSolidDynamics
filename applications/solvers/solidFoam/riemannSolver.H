@@ -20,41 +20,42 @@ forAll(mesh.boundary(), patchi)
     // Riemann solver for inter-processor boundaries
     if (mesh.boundary()[patchi].coupled())
     {
-        const vectorField lm_nei =
-          lm.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<vectorField> tmp_lm_nei = lm.boundaryField()[patchi].patchNeighbourField();
+        const vectorField& lm_nei = tmp_lm_nei();
 
-        const tensorField P_nei =
-          P.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<tensorField> tmp_P_nei = P.boundaryField()[patchi].patchNeighbourField();
+        const tensorField& P_nei = tmp_P_nei();
 
-        const vectorField Px_nei =
-          Px.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<vectorField> tmp_Px_nei = Px.boundaryField()[patchi].patchNeighbourField();
+        const vectorField& Px_nei = tmp_Px_nei();
 
-        const vectorField Py_nei =
-          Py.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<vectorField> tmp_Py_nei = Py.boundaryField()[patchi].patchNeighbourField();
+        const vectorField& Py_nei = tmp_Py_nei();
 
-        const vectorField Pz_nei =
-          Pz.boundaryField()[patchi].patchNeighbourField().ref();
 
-        const tensorField lmGrad_nei =
-          lmGrad.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<vectorField> tmp_Pz_nei = Pz.boundaryField()[patchi].patchNeighbourField();
+        const vectorField& Pz_nei = tmp_Pz_nei();
 
-        const tensorField PxGrad_nei =
-          PxGrad.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<tensorField> tmp_lmGrad_nei = lmGrad.boundaryField()[patchi].patchNeighbourField();
+        const tensorField& lmGrad_nei = tmp_lmGrad_nei();
 
-        const tensorField PyGrad_nei =
-          PyGrad.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<tensorField> tmp_PxGrad_nei = PxGrad.boundaryField()[patchi].patchNeighbourField();
+        const tensorField& PxGrad_nei = tmp_PxGrad_nei();
 
-        const tensorField PzGrad_nei =
-          PzGrad.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<tensorField> tmp_PyGrad_nei = PyGrad.boundaryField()[patchi].patchNeighbourField();
+        const tensorField& PyGrad_nei = tmp_PyGrad_nei();
 
-        const vectorField C_nei =
-          C.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<tensorField> tmp_PzGrad_nei = PzGrad.boundaryField()[patchi].patchNeighbourField();
+        const tensorField& PzGrad_nei = tmp_PzGrad_nei();
 
-        const scalarField Up_nei =
-          Up.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<vectorField> tmp_C_nei = C.boundaryField()[patchi].patchNeighbourField();
+        const vectorField& C_nei = tmp_C_nei();
 
-        const scalarField Us_nei =
-          Us.boundaryField()[patchi].patchNeighbourField().ref();
+        tmp<scalarField> tmp_Up_nei = Up.boundaryField()[patchi].patchNeighbourField();
+        const scalarField& Up_nei = tmp_Up_nei();
+
+        tmp<scalarField> tmp_Us_nei = Us.boundaryField()[patchi].patchNeighbourField();
+        const scalarField& Us_nei = tmp_Us_nei();
 
         forAll(mesh.boundary()[patchi], facei)
         {
@@ -63,11 +64,15 @@ forAll(mesh.boundary(), patchi)
 
             const vector& Cf_ = mesh.Cf().boundaryField()[patchi][facei];
 
-            const vector& lm_M_ =
+            // const vector& lm_M_(lm[bCell]);
+            const vector& lm_M_ = 
                 lm[bCell] + (lmGrad[bCell] & (Cf_ - C[bCell]));
 
+            // const vector& lm_P_(lm[bCell]);
             const vector& lm_P_ =
                 lm_nei[facei] + (lmGrad_nei[facei] & (Cf_ - C_nei[facei]));
+
+            grad.reconstruct( lm[bCell], lmGrad[bCell], lm_M_, lm_P_);
 
             const vector& Px_M_ =
                 Px[bCell] + (PxGrad[bCell] & (Cf_ - C[bCell]));
@@ -106,7 +111,7 @@ forAll(mesh.boundary(), patchi)
         }
     }
 
-    // Apply boundary conditions
+//     // Apply boundary conditions
     else
     {
         forAll(mesh.boundary()[patchi], facei)

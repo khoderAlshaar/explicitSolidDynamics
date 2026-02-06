@@ -72,11 +72,11 @@ Foam::symmTensor Foam::plateHoleAnalyticalSolution::plateHoleStress
 
 
     // Transformation to Cartesian coordinate system
-#ifdef OPENFOAM_ORG
+// #ifdef OPENFOAM_ORG
     sigma = ((cs.R().R() & sigma) & cs.R().R().T());
-#else
-    sigma = ((cs.R() & sigma) & cs.R().T());
-#endif
+// #else
+//     sigma = ((cs.R() & sigma) & cs.R().T());
+// #endif
 
     symmTensor S = symmTensor::zero;
 
@@ -207,13 +207,13 @@ bool Foam::plateHoleAnalyticalSolution::writeData()
         {
             if (mesh.boundary()[patchI].type() != "empty")
             {
-#ifdef OPENFOAM_NOT_EXTEND
+// #ifdef OPENFOAM_NOT_EXTEND
                 symmTensorField& sP = analyticalStress.boundaryFieldRef()[patchI];
                 vectorField& aDP = analyticalD.boundaryFieldRef()[patchI];
-#else
-                symmTensorField& sP = analyticalStress.boundaryField()[patchI];
-                vectorField& aDP = analyticalD.boundaryField()[patchI];
-#endif
+// #else
+//                 symmTensorField& sP = analyticalStress.boundaryField()[patchI];
+//                 vectorField& aDP = analyticalD.boundaryField()[patchI];
+// #endif
                 const vectorField& CP = C.boundaryField()[patchI];
 
                 forAll(sP, faceI)
@@ -280,10 +280,10 @@ bool Foam::plateHoleAnalyticalSolution::writeData()
             }
         }
 
-        if (cellDisplacement_ && mesh.foundObject<volVectorField>("D"))
+        if (cellDisplacement_ && mesh.foundObject<volVectorField>("u"))
         {
             const volVectorField& D =
-                mesh.lookupObject<volVectorField>("D");
+                mesh.lookupObject<volVectorField>("u");
 
             const volVectorField diff
             (
@@ -366,11 +366,11 @@ bool Foam::plateHoleAnalyticalSolution::writeData()
         if
         (
             pointDisplacement_
-         && mesh.foundObject<pointVectorField>("pointD")
+         && mesh.foundObject<pointVectorField>("uN")
         )
         {
             const pointVectorField& pointD =
-                mesh.lookupObject<pointVectorField>("pointD");
+                mesh.lookupObject<pointVectorField>("uN");
 
             const pointVectorField diff
             (
@@ -446,17 +446,18 @@ Foam::plateHoleAnalyticalSolution::plateHoleAnalyticalSolution
 
 bool Foam::plateHoleAnalyticalSolution::start()
 {
-    return true;
+    return false;
 }
 
 
-#if FOAMEXTEND
-    bool Foam::plateHoleAnalyticalSolution::execute(const bool forceWrite)
-#else
-    bool Foam::plateHoleAnalyticalSolution::execute()
-#endif
+// #if FOAMEXTEND
+// bool Foam::solidPointDisplacement::execute(const bool forceWrite)
+// #else
+bool Foam::plateHoleAnalyticalSolution::execute()
+// #endif
 {
-    return writeData();
+    // return writeData();
+    return true;
 }
 
 
@@ -466,11 +467,15 @@ bool Foam::plateHoleAnalyticalSolution::read(const dictionary& dict)
 }
 
 
-#ifdef OPENFOAM_NOT_EXTEND
+// #ifdef OPENFOAM_NOT_EXTEND
 bool Foam::plateHoleAnalyticalSolution::write()
 {
-    return false;
-}
-#endif
+    // return false;
+            if (Pstream::master())
+    {
+         writeData();
 
+    }
+    return true;
+}
 // ************************************************************************* //

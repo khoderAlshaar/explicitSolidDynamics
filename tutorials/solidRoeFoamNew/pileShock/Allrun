@@ -1,0 +1,19 @@
+#!/bin/bash
+cd ${0%/*} || exit 1 # Run from this directory
+
+# OpenFOAM functions
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+runApplication blockMesh
+
+# Run solver
+if [[ "$1" == "parallel" ]]; then
+    # Run parallel
+    runApplication  decomposePar 
+
+    runParallel solidRoeFoamNew
+    # runApplication reconstructPar 
+else
+    # Run serial
+    runApplication solidRoeFoamNew
+fi

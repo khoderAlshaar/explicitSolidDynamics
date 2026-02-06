@@ -272,7 +272,12 @@ volVectorField Pz = op.decomposeTensorZ(P);
 
 
 
-volSymmTensorField sigma = symm((1.0/J)*(P & F.T()));
+// volSymmTensorField sigma = symm((1.0/J)*(P & F.T()));
+
+volSymmTensorField sigma
+(
+    "sigma", symm((1.0/J)*(P & F.T()))
+);
 
 volScalarField sigmaEq
 (
@@ -387,9 +392,12 @@ surfaceTensorField P_M
 surfaceTensorField P_P = P_M;
 // grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P);
 
-grad.reconstruct(lm, lmGrad, lm_M, lm_P, phi_lm);
-grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P, phi_P);
-grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P, phi_F);
+// grad.reconstruct(lm, lmGrad, lm_M, lm_P, phi_lm);
+// grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P, phi_P);
+// grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P, phi_F);
+grad.reconstruct(lm, lmGrad, lm_M, lm_P);
+grad.reconstruct(P, PxGrad, PyGrad, PzGrad, P_M, P_P);
+grad.reconstruct(F, FxGrad, FyGrad, FzGrad, F_M, F_P);
 
 // Reconstruction of traction
 surfaceVectorField t_M

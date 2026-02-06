@@ -189,9 +189,11 @@ void analyticalPlateHoleTractionLinearMomentumFvPatchVectorField::updateCoeffs()
 
     fvsPatchField<vector> t_C(lm_M_);
 
-    vectorField& trac = t_C;
+    // vectorField& trac = t_C;
         // Patch unit normals
-    vectorField n(patch().nf());
+    // vectorField n(patch().nf());
+    const fvsPatchField<vector>& n =
+    patch().lookupPatchField<surfaceVectorField, vector>("n");
 
     // Patch face centres
     const vectorField& Cf = patch().Cf();
@@ -199,7 +201,7 @@ void analyticalPlateHoleTractionLinearMomentumFvPatchVectorField::updateCoeffs()
     // const volTensorField& sigma =
     //             mesh.lookupObject<volTensorField>("P");
 
-    forAll(trac, faceI)
+    forAll(t_C, faceI)
     {
         vector curC(Cf[faceI].x(), Cf[faceI].y(), 0);
         vector curN = n[faceI];
@@ -212,11 +214,11 @@ void analyticalPlateHoleTractionLinearMomentumFvPatchVectorField::updateCoeffs()
             curN = -curC/mag(curC);
         }
 
-        trac[faceI] = (n[faceI] & plateHoleSolution(curC));
+        t_C[faceI] = (n[faceI] & plateHoleSolution(curC));
     }
 
 
-        lm_C = lm_M_ + (S_t_ & ((trac) - t_M_));
+    lm_C = lm_M_ + (S_t_ & ((t_C) - t_M_));
 
 
 

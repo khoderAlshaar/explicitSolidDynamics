@@ -181,7 +181,8 @@ void analyticalPlateHoleTractionTractionFvPatchVectorField::updateCoeffs()
     }
 
     // Patch unit normals
-    vectorField n(patch().nf());
+    const fvsPatchField<vector>& n =
+    patch().lookupPatchField<surfaceVectorField, vector>("n");
 
     // Patch face centres
     const vectorField& Cf = patch().Cf();
@@ -192,12 +193,12 @@ void analyticalPlateHoleTractionTractionFvPatchVectorField::updateCoeffs()
 
     fvsPatchField<vector> t_C(lm_M_);
 
-    vectorField& trac = t_C;
+    // fvsPatchField<vector>& trac = t_C;
 
     // const volTensorField& sigma =
     //             mesh.lookupObject<volTensorField>("P");
 
-    forAll(trac, faceI)
+    forAll(t_C, faceI)
     {
         vector curC(Cf[faceI].x(), Cf[faceI].y(), 0);
         vector curN = n[faceI];
@@ -210,10 +211,10 @@ void analyticalPlateHoleTractionTractionFvPatchVectorField::updateCoeffs()
             curN = -curC/mag(curC);
         }
 
-        trac[faceI] = (n[faceI] & plateHoleSolution(curC));
+        t_C[faceI] = (n[faceI] & plateHoleSolution(curC));
     }
     
-    this->operator==(trac);
+    this->operator==(t_C);
     fixedValueFvPatchVectorField::updateCoeffs();
 }
 

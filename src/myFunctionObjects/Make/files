@@ -1,4 +1,5 @@
 solidPointDisplacementAlongLine/solidPointDisplacementAlongLine.C
 solidPointDisplacement/solidPointDisplacement.C
+plateHoleAnalyticalSolution/plateHoleAnalyticalSolution.C
 
 LIB = $(FOAM_USER_LIBBIN)/myexplicitSolidDynamicsFunctionObjects
