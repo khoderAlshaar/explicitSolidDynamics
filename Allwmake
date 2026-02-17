@@ -14,10 +14,13 @@ cd ../models
 cd ../schemes
 ./compile
 
+cd ../solidDynamicsFlux
+./compile
 
-cd ../../applications/solvers/solidRoeFoam
+cd ../myFunctionObjects
 ./compile
 
 
-cd ../../utilities/initialConditions
+cd ../../applications/solvers/solidRoeFoamNew
 ./compile
+

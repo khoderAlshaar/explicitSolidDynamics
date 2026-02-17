@@ -136,7 +136,11 @@ void movingTractionFvPatchVectorField::write(Ostream& os) const
 {
     fvPatchVectorField::write(os);
     os.writeKeyword("lm_P_") << lm_P_ << token::END_STATEMENT << nl;
+#ifdef OPENFOAM_ORG
     writeEntry(os, "value", *this);
+#else
+    writeEntry("value", os);
+#endif
 }
 
 

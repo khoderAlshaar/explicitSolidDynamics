@@ -52,7 +52,11 @@ Info << "solution tolerance: " << tolerance <<endl;
 
 // Angular momentum conservation
 const word& angularMomentumConservation =
-    fvSolution.lookup("angularMomentumConservation");
+#ifdef OPENFOAM_COM
+     fvSolution.get<word>("angularMomentumConservation");
+#else
+     fvSolution.lookup("angularMomentumConservation");
+#endif
 
 if
 (

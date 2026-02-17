@@ -196,7 +196,11 @@ void tractionLinearMomentumFvPatchVectorField::write(Ostream& os) const
         << nl;
     os.writeKeyword("traction") << t_P_ << token::END_STATEMENT << nl;
     os.writeKeyword("pressure") << p_P_ << token::END_STATEMENT << nl;
+#ifdef OPENFOAM_ORG
     writeEntry(os, "value", *this);
+#else
+    writeEntry("value", os);
+#endif
 }
 
 

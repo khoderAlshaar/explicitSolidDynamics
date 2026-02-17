@@ -144,6 +144,7 @@ void gradientSchemes::distanceMatrix
     {
         const label& ownCellID = own_[faceID];
         const label& neiCellID = nei_[faceID];
+        
         const vector& dOwn = X_[neiCellID] - X_[ownCellID];
         const vector& dNei  = X_[ownCellID] - X_[neiCellID];
 
@@ -153,21 +154,30 @@ void gradientSchemes::distanceMatrix
 
     if (Pstream::parRun())
     {
-        forAll(mesh_.boundary(), patchID)
+        forAll(U.boundaryField(), patchID)
         {
-            if (mesh_.boundary()[patchID].coupled())
+
+            // const fvPatch& curPatch = U.boundaryField()[patchi].patch();
+
+            if (U.boundaryField()[patchID].coupled())
             {
-                const vectorField X_nei
-                (
-                  X_.boundaryField()[patchID].patchNeighbourField()
-                );
+                const fvPatch& p = mesh_.boundary()[patchID];
+                // Better version of d-vectors: Zeljko Tukovic, 25/Apr/2010
+                const vectorField pd = p.delta();
+
+                // const vectorField X_nei
+                // (
+                //   X_.boundaryField()[patchID].patchNeighbourField()
+                // );
+
 
                 forAll(mesh_.boundary()[patchID], facei)
                 {
                     const label& bCellID =
                         mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
-                    const vector& d = X_nei[facei] - X_[bCellID];
+                    // const vector& d = X_nei[facei] - X_[bCellID];
+                    const vector& d = pd[facei];
                     U[bCellID] += d*d;
                 }
             }
@@ -176,7 +186,11 @@ void gradientSchemes::distanceMatrix
         U.correctBoundaryConditions();
     }
 
+#ifdef OPENFOAM_NOT_EXTEND
     U.primitiveFieldRef() = inv(U.internalField());
+#else
+    U.internalField() = inv(U.internalField());
+#endif
 }
 
 
@@ -255,7 +269,18 @@ void gradientSchemes::distanceMatrixLocal
         }
     }
 
+#ifdef OPENFOAM_NOT_EXTEND
+    // #pragma message("Compiling OPENFOAM_NOT_EXTEND branch")
+
     Ainv.primitiveFieldRef() = inv(dCd.internalField());
+#else
+    // #pragma message("Compiling EXTEND branch")
+
+    Ainv.internalField() = inv(dCd.internalField());
+#endif
+
+
+
 }
 
 
@@ -303,10 +328,10 @@ volVectorField gradientSchemes::gradient
         {
             if (mesh_.boundary()[patchID].coupled())
             {
-                const vectorField X_nei
-                (
-                  X_.boundaryField()[patchID].patchNeighbourField()
-                );
+                const fvPatch& curPatch = mesh_.boundary()[patchID];
+                // distance between two cell centers accross coupled pathes
+                const vectorField pd = curPatch.delta();
+   
 
                 const scalarField U_nei
                 (
@@ -318,7 +343,7 @@ volVectorField gradientSchemes::gradient
                     const label& bCellID =
                         mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
-                    const vector& d = X_nei[facei] - X_[bCellID];
+                    const vector& d = pd[facei];
 
                     Ugrad[bCellID] +=
                         Ainv_[bCellID] & (U_nei[facei]-U[bCellID])*d;
@@ -552,7 +577,7 @@ volTensorField gradientSchemes::localGradient
             if (lmN_.boundaryField().types()[patchID] == "fixedValue")
             {
                 const label& faceID =
-                    mesh_.boundary()[patchID].start() + facei;
+                    mesh_.boundary()[patchID].patch().start() + facei;
 
                 forAll(mesh_.faces()[faceID], nodei)
                 {
@@ -637,9 +662,16 @@ void gradientSchemes::reconstruct
         else if (mesh_.boundary()[patchID].coupled())
         {
 
-               
-            tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
-            const vectorField& X_nei = tmp_X_nei();
+            const fvPatch& curPatch = mesh_.boundary()[patchID];
+            // distance between two cell centers accross coupled pathes
+            const vectorField pd = curPatch.delta();
+            // distance between the patch face center and its owner cell center 
+            vectorField pDeltaRLeft = curPatch.fvPatch::delta();
+            // distance between the patch face center and its neighbore cell center 
+            vectorField pDdeltaRRight = pDeltaRLeft - pd; 
+
+            // tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
+            // const vectorField& X_nei = tmp_X_nei();
 
             tmp<scalarField> tmp_U_nei = U.boundaryField()[patchID].patchNeighbourField();
             const scalarField& U_nei = tmp_U_nei();
@@ -652,13 +684,21 @@ void gradientSchemes::reconstruct
                 const label& bCellID =
                     mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
+#ifdef OPENFOAM_NOT_EXTEND
                 Up.boundaryFieldRef()[patchID][facei] =
-                    U_nei[facei] + ( Ugrad_nei[facei]
-                    & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                    U_nei[facei] + ( Ugrad_nei[facei] & pDdeltaRRight[facei]);
 
                 Um.boundaryFieldRef()[patchID][facei] =
-                    U[bCellID] + ( Ugrad[bCellID]
-                    & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                    U[bCellID] + ( Ugrad[bCellID]& pDeltaRLeft[facei]);
+#else
+                Up.boundaryField()[patchID][facei] =
+                    U_nei[facei] + ( Ugrad_nei[facei]& pDdeltaRRight[facei]);
+
+                Um.boundaryField()[patchID][facei] =
+                    U[bCellID] + ( Ugrad[bCellID]& pDeltaRLeft[facei]);
+#endif
+
+
             }
         }
         else
@@ -673,9 +713,19 @@ void gradientSchemes::reconstruct
                 //     U[bCellID] + ( Ugrad[bCellID]
                 // & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
 
+
+#ifdef OPENFOAM_NOT_EXTEND
                 Um.boundaryFieldRef()[patchID][facei] =
                     U[bCellID] + ( Ugrad[bCellID]
                 & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+#else
+                Um.boundaryField()[patchID][facei] =
+                    U[bCellID] + ( Ugrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+#endif
+            
+            
+            
             }
         }
     }
@@ -711,10 +761,16 @@ void gradientSchemes::reconstruct
         
         else if (mesh_.boundary()[patchID].coupled())
         {
-
+            const fvPatch& curPatch = mesh_.boundary()[patchID];
+            // distance between two cell centers accross coupled pathes
+            const vectorField pd = curPatch.delta();
+            // distance between the patch face center and its owner cell center 
+            vectorField pDeltaRLeft = curPatch.fvPatch::delta();
+            // distance between the patch face center and its neighbore cell center 
+            vectorField pDdeltaRRight = pDeltaRLeft - pd; 
                
-            tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
-            const vectorField& X_nei = tmp_X_nei();
+            // tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
+            // const vectorField& X_nei = tmp_X_nei();
 
             tmp<vectorField> tmp_U_nei = U.boundaryField()[patchID].patchNeighbourField();
             const vectorField& U_nei = tmp_U_nei();
@@ -727,13 +783,21 @@ void gradientSchemes::reconstruct
                 const label& bCellID =
                     mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
+
+#ifdef OPENFOAM_NOT_EXTEND
                 Up.boundaryFieldRef()[patchID][facei] =
-                    U_nei[facei] + ( Ugrad_nei[facei]
-                    & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                    U_nei[facei] + ( Ugrad_nei[facei]& pDdeltaRRight[facei]);
 
                 Um.boundaryFieldRef()[patchID][facei] =
-                    U[bCellID] + ( Ugrad[bCellID]
-                    & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                    U[bCellID] + ( Ugrad[bCellID]& pDeltaRLeft[facei]);
+#else
+                Up.boundaryField()[patchID][facei] =
+                    U_nei[facei] + ( Ugrad_nei[facei]& pDdeltaRRight[facei]);
+
+                Um.boundaryField()[patchID][facei] =
+                    U[bCellID] + ( Ugrad[bCellID]& pDeltaRLeft[facei]);
+#endif            
+            
             }
         }
         else
@@ -743,9 +807,17 @@ void gradientSchemes::reconstruct
                 const label& bCellID =
                     mesh_.boundaryMesh()[patchID].faceCells()[facei];
 
+
+#ifdef OPENFOAM_NOT_EXTEND
                 Um.boundaryFieldRef()[patchID][facei] =
                     U[bCellID] + (Ugrad[bCellID]
                 & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+#else
+                Um.boundaryField()[patchID][facei] =
+                    U[bCellID] + (Ugrad[bCellID]
+                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+#endif                
+            
             }
         }
     }
@@ -835,9 +907,16 @@ void gradientSchemes::reconstruct
         else if (mesh_.boundary()[patchID].coupled())
         {
 
-               
-            tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
-            const vectorField& X_nei = tmp_X_nei();
+                const fvPatch& curPatch = mesh_.boundary()[patchID];
+                // distance between two cell centers accross coupled pathes
+                const vectorField pd = curPatch.delta();
+                // distance between the patch face center and its owner cell center 
+                vectorField pDeltaRLeft = curPatch.fvPatch::delta();
+                // distance between the patch face center and its neighbore cell center 
+                vectorField pDdeltaRRight = pDeltaRLeft - pd;
+                               
+            // tmp<vectorField> tmp_X_nei = X_.boundaryField()[patchID].patchNeighbourField();
+            // const vectorField& X_nei = tmp_X_nei();
 
             tmp<vectorField> tmp_Ux_nei = Ux.boundaryField()[patchID].patchNeighbourField();
             const vectorField& Ux_nei = tmp_Ux_nei();
@@ -864,38 +943,44 @@ void gradientSchemes::reconstruct
 
 
                 const vector& reconsX_nei =
-                    Ux_nei[facei] + (UxGrad_nei[facei]
-                & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                    Ux_nei[facei] + (UxGrad_nei[facei] & pDdeltaRRight[facei]);
 
                 const vector& reconsY_nei =
-                    Uy_nei[facei] + (UyGrad_nei[facei]
-                & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                    Uy_nei[facei] + (UyGrad_nei[facei] & pDdeltaRRight[facei]);
 
                 const vector& reconsZ_nei =
-                    Uz_nei[facei] + (UzGrad_nei[facei]
-                & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                    Uz_nei[facei] + (UzGrad_nei[facei] & pDdeltaRRight[facei]);
 
+
+#ifdef OPENFOAM_NOT_EXTEND
 
                 Up.boundaryFieldRef()[patchID][facei] =
                     tensor(reconsX_nei, reconsY_nei, reconsZ_nei);
+#else
+
+                Up.boundaryField()[patchID][facei] =
+                    tensor(reconsX_nei, reconsY_nei, reconsZ_nei);
+#endif  
                 //-----------------------------------------------------
                 const vector& reconsX =
-                    Ux[bCellID] + (UxGrad[bCellID]
-                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                    Ux[bCellID] + (UxGrad[bCellID] & pDeltaRLeft[facei]);
 
                 const vector& reconsY =
-                    Uy[bCellID] + (UyGrad[bCellID]
-                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                    Uy[bCellID] + (UyGrad[bCellID] & pDeltaRLeft[facei]);
 
                 const vector& reconsZ =
-                    Uz[bCellID] + (UzGrad[bCellID]
-                & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                    Uz[bCellID] + (UzGrad[bCellID] & pDeltaRLeft[facei]);
 
                 // U.boundaryFieldRef()[patchID][facei] =
                 //     tensor(reconsX, reconsY, reconsZ);
 
+#ifdef OPENFOAM_NOT_EXTEND
                 Um.boundaryFieldRef()[patchID][facei] =
                     tensor(reconsX, reconsY, reconsZ);
+#else
+                Um.boundaryField()[patchID][facei] =
+                    tensor(reconsX, reconsY, reconsZ);
+#endif  
                 
             }
         }
@@ -920,8 +1005,13 @@ void gradientSchemes::reconstruct
             // U.boundaryFieldRef()[patchID][facei] =
             //     tensor(reconsX, reconsY, reconsZ);
 
+#ifdef OPENFOAM_NOT_EXTEND
             Um.boundaryFieldRef()[patchID][facei] =
                 tensor(reconsX, reconsY, reconsZ);
+#else
+            Um.boundaryField()[patchID][facei] =
+                tensor(reconsX, reconsY, reconsZ);
+#endif 
         }
     }
 
@@ -1090,8 +1180,15 @@ void gradientSchemes::reconstruct
               * (Ugrad[cellI]
               & (XF_.boundaryField()[patchI][faceI] - X_[cellI]));
 
+#ifdef OPENFOAM_NOT_EXTEND
             Um.boundaryFieldRef()[patchI][faceI] = Ub;
+             //!this should be checked
             U.boundaryFieldRef()[patchI][faceI]  = Ub;
+#else
+            Um.boundaryField()[patchI][faceI] = Ub;
+            //!this should be checked
+            U.boundaryField()[patchI][faceI]  = Ub;
+#endif 
         }
     }
 }
@@ -1249,11 +1346,19 @@ void gradientSchemes::reconstruct
                 Uz[bCellID] + ( (UzGrad[bCellID]
               & (XF_.boundaryField()[patchID][facei] - X_[bCellID])));
 
+#ifdef OPENFOAM_NOT_EXTEND
             U.boundaryFieldRef()[patchID][facei] =
                 vector(reconsX, reconsY, reconsZ);
 
             Um.boundaryFieldRef()[patchID][facei] =
                 vector(reconsX, reconsY, reconsZ);
+#else
+            U.boundaryField()[patchID][facei] =
+                vector(reconsX, reconsY, reconsZ);
+
+            Um.boundaryField()[patchID][facei] =
+                vector(reconsX, reconsY, reconsZ);
+#endif 
         }
     }
 
@@ -1394,11 +1499,19 @@ void gradientSchemes::reconstruct
                 Uz[bCellID] + (  (UzGrad[bCellID]
               & (XF_.boundaryField()[patchID][facei] - X_[bCellID])));
 
+#ifdef OPENFOAM_NOT_EXTEND
             U.boundaryFieldRef()[patchID][facei] =
                 tensor(reconsX, reconsY, reconsZ);
 
             Um.boundaryFieldRef()[patchID][facei] =
                 tensor(reconsX, reconsY, reconsZ);
+#else
+            U.boundaryField()[patchID][facei] =
+                tensor(reconsX, reconsY, reconsZ);
+
+            Um.boundaryField()[patchID][facei] =
+                tensor(reconsX, reconsY, reconsZ);
+#endif 
         }
     }
 

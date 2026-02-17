@@ -38,7 +38,12 @@ SourceFiles
 #include "volFields.H"
 #include "surfaceFields.H"
 #include "pointFields.H"
-#include "pointConstraints.H"
+#ifdef OPENFOAM_NOT_EXTEND
+    #include "pointConstraints.H"
+#else
+    #include "volPointInterpolation.H"
+    #include "leastSquaresVolPointInterpolation.H"
+#endif
 #include "volPointInterpolation.H"
 #include "fvPatchFields.H"
 
@@ -65,6 +70,9 @@ class interpolationSchemes
 
         //- Material nodal coordinates
         const pointField& XN_;
+
+        const volPointInterpolation vpi;
+        // const leastSquaresVolPointInterpolation& vpi;
 
 private:
 
@@ -102,9 +110,10 @@ public:
 
             //- Helper: push master point data to collocated points
             //  (Borrowed from volPointInterpolation class in OpenFOAM)
+#ifdef OPENFOAM_NOT_EXTEND
             template<class Type>
             void pushUntransformedData(List<Type>&) const;
-
+#endif
             //- Add separated contributions
             //  (Borrowed from volPointInterpolation class in OpenFOAM)
             template<class Type>

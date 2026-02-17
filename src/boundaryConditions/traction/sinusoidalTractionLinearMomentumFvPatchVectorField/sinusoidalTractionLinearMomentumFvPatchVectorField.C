@@ -26,6 +26,7 @@ License
 // #include "addToRunTimeSelectionTable.H"
 #include "mathematicalConstants.H"
 
+
 namespace Foam
 {
 // * * * * * * * * * * * * * * * * Constructors  * * * * * * * * * * * * * * //
@@ -38,9 +39,15 @@ sinusoidalTractionLinearMomentumFvPatchVectorField
 )
 :
     fixedValueFvPatchVectorField(p, iF),
-    K_(1e-3),
+    K_(1e-3),   
+#ifdef OPENFOAM_NOT_EXTEND
     omega_(constant::mathematical::pi/20.0),
     phase_(-constant::mathematical::pi/2.0),
+#else
+    omega_(mathematicalConstant::pi/20.0),
+    phase_(-mathematicalConstant::pi/2.0),
+#endif
+
     direction_(vector(1,0,0))
 {}
 
@@ -55,8 +62,14 @@ sinusoidalTractionLinearMomentumFvPatchVectorField
 :
     fixedValueFvPatchVectorField(p, iF),
     K_(dict.lookupOrDefault("K", 1e-3)),
+#ifdef OPENFOAM_NOT_EXTEND
     omega_(dict.lookupOrDefault("omega", constant::mathematical::pi/20.0)),
     phase_(dict.lookupOrDefault("phase", -constant::mathematical::pi/2.0)),
+#else
+    omega_(dict.lookupOrDefault("omega", mathematicalConstant::pi/20.0)),
+    phase_(dict.lookupOrDefault("phase", -mathematicalConstant::pi/2.0)),
+#endif
+
     direction_(dict.lookupOrDefault("direction", vector(1,0,0)))
 {
     direction_ /= mag(direction_);   // normalize
@@ -159,7 +172,11 @@ void sinusoidalTractionLinearMomentumFvPatchVectorField::write(Ostream& os) cons
     os.writeKeyword("omega") << omega_ << token::END_STATEMENT << nl;
     os.writeKeyword("phase") << phase_ << token::END_STATEMENT << nl;
     os.writeKeyword("direction") << direction_ << token::END_STATEMENT << nl;
+#ifdef OPENFOAM_ORG
     writeEntry(os, "value", *this);
+#else
+    writeEntry("value", os);
+#endif
 }
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //

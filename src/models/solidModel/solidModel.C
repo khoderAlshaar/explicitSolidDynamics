@@ -51,7 +51,7 @@ solidModel::solidModel
             F.time().timeName(),
             F.db(),
             IOobject::NO_READ,
-            IOobject::NO_WRITE
+            IOobject::AUTO_WRITE
         ),
         F.mesh(),
         dimensionedTensor("P", dimensionSet(1,-1,-2,0,0,0,0), tensor::zero)
@@ -102,7 +102,7 @@ solidModel::solidModel
     Up_(sqrt((lambda_+2.0*mu_)/rho_)),
     Us_(sqrt(mu_/rho_))
 {
-    p_.write();
+    // p_.write();
 }
 
 

@@ -8,42 +8,48 @@
 FoamFile
 {
     version     2.0;
-    format      binary;
-    class       volTensorField;
+    format      ascii;
+    class       volVectorField;
     location    "0";
-    object      deformation;
+    object      u;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensions      [0 0 0 0 0 0 0];
+dimensions      [0 1 0 0 0 0 0];
 
-internalField   uniform (1 0 0 0 1 0 0 0 1);
+internalField   uniform (0 0 0);
 
 boundaryField
 {
-    top
+    symmetricZ
     {
         type            calculated;
-        value           uniform (1 0 0 0 1 0 0 0 1);
+        value           uniform (0 0 0);
     }
-    left
+    front
     {
         type            calculated;
-        value           uniform (1 0 0 0 1 0 0 0 1);
+        value           uniform (0 0 0);
     }
-    right
+    symmetricX
     {
         type            calculated;
-        value           uniform (1 0 0 0 1 0 0 0 1);
+        value           uniform (0 0 0);
     }
-    bottom
+    loading
     {
         type            calculated;
-        value           uniform (1 0 0 0 1 0 0 0 1);
+        value           uniform (0 0 0);
     }
-    sides
+    fixed
     {
-        type            empty;
+        type            calculated;
+        value           uniform (0 0 0);
+    }
+    tractionFree
+    {
+        type            calculated;
+        value           uniform (0 0 0);
     }
 }
 

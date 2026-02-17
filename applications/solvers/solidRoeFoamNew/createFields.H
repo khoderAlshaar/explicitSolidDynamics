@@ -55,7 +55,12 @@ pointVectorField xN
     pMesh,
     dimensionedVector("xN", dimensionSet(0,1,0,0,0,0,0), vector::zero)
 );
-xN.primitiveFieldRef() = mesh.points();
+#ifdef OPENFOAM_NOT_EXTEND
+    xN.primitiveFieldRef() = mesh.points();
+#else
+    xN.internalField() = mesh.points();
+#endif
+
 
 // Material nodal coordinates
 pointVectorField XN = xN;
@@ -67,7 +72,7 @@ surfaceVectorField xF = mesh.Cf();
 Info << "Creating mesh normal fields ..." << endl;
 
 // Material normals
-const surfaceVectorField N = (Sf/mesh.magSf()).ref();
+const surfaceVectorField N = (Sf/mesh.magSf());
 
 // Spatial normals
 surfaceVectorField n = N;
@@ -193,7 +198,7 @@ volScalarField Us
 mech.correct(Up, Us, F);
 
 // Wave speed for time increment
-volScalarField Up_time = (model.Up()/mech.stretch()).ref();
+volScalarField Up_time = (model.Up()/mech.stretch());
 
 Info << "Creating fields for gradient ..." << endl;
 
@@ -298,7 +303,7 @@ pointVectorField uN
     pMesh,
     dimensionedVector("uN", dimLength, vector::zero)
 );
-uN.write();
+// uN.write();
 
 volVectorField u
 (
@@ -313,7 +318,7 @@ volVectorField u
     mesh,
     dimensionedVector("u", dimLength, vector::zero)
 );
-u.write();
+// u.write();
 
 
 Info << "Creating variables for time ..." << endl;

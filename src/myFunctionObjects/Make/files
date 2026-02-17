@@ -1,4 +1,4 @@
-solidPointDisplacementAlongLine/solidPointDisplacementAlongLine.C
+/*solidPointDisplacementAlongLine/solidPointDisplacementAlongLine.C*/
 solidPointDisplacement/solidPointDisplacement.C
 plateHoleAnalyticalSolution/plateHoleAnalyticalSolution.C
 

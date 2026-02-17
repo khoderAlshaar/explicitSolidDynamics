@@ -72,11 +72,11 @@ Foam::symmTensor Foam::plateHoleAnalyticalSolution::plateHoleStress
 
 
     // Transformation to Cartesian coordinate system
-// #ifdef OPENFOAM_ORG
+#ifdef OPENFOAM_ORG
     sigma = ((cs.R().R() & sigma) & cs.R().R().T());
-// #else
-//     sigma = ((cs.R() & sigma) & cs.R().T());
-// #endif
+#else
+    sigma = ((cs.R() & sigma) & cs.R().T());
+#endif
 
     symmTensor S = symmTensor::zero;
 
@@ -207,13 +207,13 @@ bool Foam::plateHoleAnalyticalSolution::writeData()
         {
             if (mesh.boundary()[patchI].type() != "empty")
             {
-// #ifdef OPENFOAM_NOT_EXTEND
+#ifdef OPENFOAM_NOT_EXTEND
                 symmTensorField& sP = analyticalStress.boundaryFieldRef()[patchI];
                 vectorField& aDP = analyticalD.boundaryFieldRef()[patchI];
-// #else
-//                 symmTensorField& sP = analyticalStress.boundaryField()[patchI];
-//                 vectorField& aDP = analyticalD.boundaryField()[patchI];
-// #endif
+#else
+                symmTensorField& sP = analyticalStress.boundaryField()[patchI];
+                vectorField& aDP = analyticalD.boundaryField()[patchI];
+#endif
                 const vectorField& CP = C.boundaryField()[patchI];
 
                 forAll(sP, faceI)
@@ -450,16 +450,20 @@ bool Foam::plateHoleAnalyticalSolution::start()
 }
 
 
-// #if FOAMEXTEND
-// bool Foam::solidPointDisplacement::execute(const bool forceWrite)
-// #else
-bool Foam::plateHoleAnalyticalSolution::execute()
-// #endif
+#if FOAMEXTEND
+bool Foam::plateHoleAnalyticalSolution::execute(const bool forceWrite)
 {
-    // return writeData();
-    return true;
+    return writeData();
+    // return false;
 }
 
+#else
+bool Foam::plateHoleAnalyticalSolution::execute()
+{
+    // return writeData();
+    return false;
+}
+#endif
 
 bool Foam::plateHoleAnalyticalSolution::read(const dictionary& dict)
 {
@@ -467,7 +471,7 @@ bool Foam::plateHoleAnalyticalSolution::read(const dictionary& dict)
 }
 
 
-// #ifdef OPENFOAM_NOT_EXTEND
+#ifdef OPENFOAM_NOT_EXTEND
 bool Foam::plateHoleAnalyticalSolution::write()
 {
     // return false;
@@ -478,4 +482,5 @@ bool Foam::plateHoleAnalyticalSolution::write()
     }
     return true;
 }
+#endif
 // ************************************************************************* //

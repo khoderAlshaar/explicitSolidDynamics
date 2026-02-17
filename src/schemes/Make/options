@@ -1,5 +1,12 @@
+SOLIDS4FOAM_ROOT := ../..
+
+sinclude $(SOLIDS4FOAM_ROOT)/etc/wmake-options
+sinclude $(SOLIDS4FOAM_ROOT)/../etc/wmake-options
+
 EXE_INC = \
+    $(VERSION_SPECIFIC_INC) \
     -I$(PWD)/../mathematics/lnInclude \
+    -I$(LIB_SRC)/foam/lnInclude \
     -I$(LIB_SRC)/finiteVolume/lnInclude
 
 

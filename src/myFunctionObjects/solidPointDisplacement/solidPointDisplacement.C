@@ -22,14 +22,14 @@ License
 #include "volFields.H"
 #include "pointFields.H"
 #include "OSspecific.H"
-// #ifdef OPENFOAM_NOT_EXTEND
+#ifdef OPENFOAM_NOT_EXTEND
     #include "volPointInterpolation.H"
 // #else
 //     #include "newLeastSquaresVolPointInterpolation.H"
-// #endif
-// #ifdef OPENFOAM_ORG
+#endif
+#ifdef OPENFOAM_ORG
     #include "OSspecific.H"
-// #endif
+#endif
 
 // * * * * * * * * * * * * * * Static Data Members * * * * * * * * * * * * * //
 
@@ -232,15 +232,20 @@ bool Foam::solidPointDisplacement::start()
 }
 
 
-// #if FOAMEXTEND
-// bool Foam::solidPointDisplacement::execute(const bool forceWrite)
-// #else
+#if FOAMEXTEND
+bool Foam::solidPointDisplacement::execute(const bool forceWrite)
+{
+    return writeData();
+    // return false;
+}
+
+#else
 bool Foam::solidPointDisplacement::execute()
-// #endif
 {
     // return writeData();
-    return true;
+    return false;
 }
+#endif
 
 
 bool Foam::solidPointDisplacement::read(const dictionary& dict)
@@ -249,17 +254,16 @@ bool Foam::solidPointDisplacement::read(const dictionary& dict)
 }
 
 
-// #ifdef OPENFOAM_NOT_EXTEND
+#ifdef OPENFOAM_NOT_EXTEND
 bool Foam::solidPointDisplacement::write()
 {
-    // return false;
-
+    // if (Pstream::master())
+    // {
          writeData();
 
-    
-
+    // }
     return true;
 }
-// #endif
+#endif
 
 // ************************************************************************* //

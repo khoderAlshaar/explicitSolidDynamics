@@ -130,7 +130,12 @@ mechanics::~mechanics()
 
 surfaceVectorField mechanics::spatialNormal(const volTensorField& F_)
 {
+#ifdef OPENFOAM_NOT_EXTEND
   surfaceTensorField FcInv = (inv(fvc::interpolate(F_))).ref();
+#else
+  surfaceTensorField FcInv = (inv(fvc::interpolate(F_)));
+#endif
+
     n_ = (FcInv.T() & N_)/(mag(FcInv.T() & N_));
 
     return n_;
@@ -147,11 +152,22 @@ void mechanics::correct
 )
 {
     // Spatial normals
+#ifdef OPENFOAM_NOT_EXTEND
   surfaceTensorField FcInv = (inv(fvc::interpolate(F))).ref();
   surfaceVectorField n_ = ((FcInv.T() & N_)/(mag(FcInv.T() & N_))).ref();
+#else
+  surfaceTensorField FcInv = (inv(fvc::interpolate(F)));
+  surfaceVectorField n_ = ((FcInv.T() & N_)/(mag(FcInv.T() & N_)));
+#endif
+
 
     // Stretch
+#ifdef OPENFOAM_NOT_EXTEND
   volTensorField C_ = (F.T() & F).ref();
+#else
+  volTensorField C_ = (F.T() & F);
+#endif
+
     forAll(mesh_.cells(), cell)
     {
         op.eigenStructure(C_[cell]);

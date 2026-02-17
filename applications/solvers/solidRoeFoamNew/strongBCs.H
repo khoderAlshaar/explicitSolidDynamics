@@ -6,7 +6,7 @@ if (symmetricPatchID != -1)
     forAll(mesh.boundary()[symmetricPatchID], facei)
     {
         const label& faceID =
-            mesh.boundary()[symmetricPatchID].start() + facei;
+            mesh.boundary()[symmetricPatchID].patch().start() + facei;
 
         forAll(mesh.faces()[faceID], node)
         {
@@ -28,7 +28,7 @@ if (symmetricXpatchID != -1)
     forAll(mesh.boundary()[symmetricXpatchID], facei)
     {
         const label& faceID =
-            mesh.boundary()[symmetricXpatchID].start() + facei;
+            mesh.boundary()[symmetricXpatchID].patch().start() + facei;
 
         forAll(mesh.faces()[faceID], node)
         {
@@ -50,7 +50,7 @@ if (symmetricYpatchID != -1)
     forAll(mesh.boundary()[symmetricYpatchID], facei)
     {
         const label& faceID =
-            mesh.boundary()[symmetricYpatchID].start() + facei;
+            mesh.boundary()[symmetricYpatchID].patch().start() + facei;
 
         forAll(mesh.faces()[faceID], node)
         {
@@ -72,7 +72,7 @@ if (symmetricZpatchID != -1)
     forAll(mesh.boundary()[symmetricZpatchID], facei)
     {
         const label& faceID =
-            mesh.boundary()[symmetricZpatchID].start() + facei;
+            mesh.boundary()[symmetricZpatchID].patch().start() + facei;
 
         forAll(mesh.faces()[faceID], node)
         {

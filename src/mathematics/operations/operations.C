@@ -105,7 +105,12 @@ volTensorField operations::invT
     inv = Foam::inv(T);
     tsf.clear();
 
+#ifdef OPENFOAM_NOT_EXTEND
     return inv.T().ref();
+#else
+    return inv.T();
+#endif
+
 }
 
 

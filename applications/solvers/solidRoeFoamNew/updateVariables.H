@@ -29,8 +29,8 @@ lmRgrad = grad.localGradient(lmR, lmC);
 interpolate.volToPoint(lmR, lmRgrad, lmN);
 #include "strongBCs.H"
 lmN.correctBoundaryConditions();
-//step d
-// Constrained fluxes
+// //step d
+// // Constrained fluxes
 lmC = interpolate.pointToSurface(lmN);
 
 // Info << "lmC after correction" << lmC <<endl;

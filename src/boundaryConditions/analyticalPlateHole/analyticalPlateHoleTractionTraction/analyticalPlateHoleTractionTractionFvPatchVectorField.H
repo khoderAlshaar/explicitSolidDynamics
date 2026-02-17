@@ -106,20 +106,20 @@ public:
         analyticalPlateHoleTractionTractionFvPatchVectorField
         (
             const analyticalPlateHoleTractionTractionFvPatchVectorField&
-// #ifdef OPENFOAM_ORG
+#ifdef OPENFOAM_ORG
         ) = delete;
-// #else
-//         );
+#else
+        );
 
-//         //- Construct and return a clone
-//         virtual tmp<fvPatchVectorField> clone() const
-//         {
-//             return tmp<fvPatchVectorField>
-//             (
-//                 new analyticalPlateHoleTractionTractionFvPatchVectorField(*this)
-//             );
-//         }
-// #endif
+        //- Construct and return a clone
+        virtual tmp<fvPatchVectorField> clone() const
+        {
+            return tmp<fvPatchVectorField>
+            (
+                new analyticalPlateHoleTractionTractionFvPatchVectorField(*this)
+            );
+        }
+#endif
 
         //- Construct as copy setting internal field reference
         analyticalPlateHoleTractionTractionFvPatchVectorField

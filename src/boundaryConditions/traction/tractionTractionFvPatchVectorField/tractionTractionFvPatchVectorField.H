@@ -66,8 +66,12 @@ SourceFiles
 #define tractionTractionFvPatchVectorField_H
 
 #include "fixedValueFvPatchFields.H"
+#include "fixedValueFvsPatchFields.H"
 #include "addToRunTimeSelectionTable.H"
+#include "volFields.H"
 #include "surfaceFields.H"
+
+
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 

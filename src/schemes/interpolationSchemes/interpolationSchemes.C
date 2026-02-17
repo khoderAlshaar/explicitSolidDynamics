@@ -24,6 +24,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "interpolationSchemes.H"
+#include "coupledPointPatchFields.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -43,7 +44,15 @@ interpolationSchemes::interpolationSchemes(const fvMesh& vm)
     own_(mesh_.owner()),
     X_(mesh_.C()),
     XF_(mesh_.Cf()),
-    XN_(mesh_.points())
+    XN_(mesh_.points()),
+    // vpi 
+    // (
+    //     volPointInterpolation::New(mesh_)
+    // )
+    vpi 
+    (
+       mesh_
+    )
 {}
 
 
@@ -131,7 +140,7 @@ volVectorField interpolationSchemes::surfaceToVol
             if (lmN_.boundaryField().types()[patchID] == "fixedValue")
             {
                 const label& faceID =
-                    mesh_.boundary()[patchID].start() + facei;
+                    mesh_.boundary()[patchID].patch().start() + facei;
 
                 forAll(mesh_.faces()[faceID], nodei)
                 {
@@ -155,7 +164,11 @@ volVectorField interpolationSchemes::surfaceToVol
         }
     }
 
+#ifdef OPENFOAM_NOT_EXTEND
     U.primitiveFieldRef() /= w.internalField();
+#else
+    U.internalField() /= w.internalField();
+#endif
 
     tvf_v.clear();
     tvf_s.clear();
@@ -165,6 +178,8 @@ volVectorField interpolationSchemes::surfaceToVol
 
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#ifdef OPENFOAM_NOT_EXTEND
 
 template<class Type>
 void interpolationSchemes::pushUntransformedData
@@ -214,8 +229,15 @@ void interpolationSchemes::addSeparated
     typename GeometricField<Type, pointPatchField, pointMesh>::
         Internal& pfi = pf.ref();
 
+
+
+#ifdef OPENFOAM_NOT_EXTEND
     typename GeometricField<Type, pointPatchField, pointMesh>::
         Boundary& pfbf = pf.boundaryFieldRef();
+#else
+    typename GeometricField<Type, pointPatchField, pointMesh>::
+        Boundary& pfbf = pf.boundaryField();
+#endif
 
     forAll(pfbf, patchi)
     {
@@ -246,6 +268,8 @@ void interpolationSchemes::addSeparated
     }
 }
 
+#endif
+
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -260,7 +284,7 @@ void interpolationSchemes::volToPoint
     const fvMesh& mesh = mesh_;
     const volVectorField& C = mesh.C();
 
-
+#ifdef OPENFOAM_NOT_EXTEND
     if( Pstream::parRun() )
     {
         pointScalarField sum
@@ -333,8 +357,44 @@ void interpolationSchemes::volToPoint
 
             Un[nodeID] = sum / weights;
         }
+       
     }
+#else
+    // if( Pstream::parRun() )
+    // {
+    //     // vpi.interpolate(U, Un);
+    //     Un = vpi.interpolate(U);
 
+    // }
+    // else
+    // {
+            //! check for accuracy with lazzy interpolation
+            //! is it neccessary to reconstruct first?
+            forAll (mesh.pointCells(), nodeID)
+        {
+            vector sum = vector::zero;
+            scalar weights = 0.0;
+
+            forAll (mesh.pointCells()[nodeID], cell)
+            {
+                const label& cellID = mesh.pointCells()[nodeID][cell];
+                const vector& d = mesh.points()[nodeID] - C[cellID];
+                const vector& recons = U[cellID] + ( Ugrad[cellID] & d );
+
+                sum += recons * (1.0/mag(d));
+                weights += 1.0/(mag(d) + SMALL);
+
+                // sum += recons;
+                // weights += 1.0;
+            }
+
+            Un[nodeID] = sum / weights;
+        }
+
+    // }
+
+
+#endif
 }
 
 
@@ -389,7 +449,7 @@ surfaceVectorField interpolationSchemes::pointToSurface
     {
         forAll(mesh_.boundary()[patchID], facei)
         {
-            const label& faceID = mesh_.boundary()[patchID].start() + facei;
+            const label& faceID = mesh_.boundary()[patchID].patch().start() + facei;
             sum = vector::zero;
             weights = 0.0;
 
@@ -403,7 +463,12 @@ surfaceVectorField interpolationSchemes::pointToSurface
                 // weights += 1.0;
             }
 
+
+#ifdef OPENFOAM_NOT_EXTEND
             Uf.boundaryFieldRef()[patchID][facei] = sum/weights;
+#else
+            Uf.boundaryField()[patchID][facei] = sum/weights;
+#endif
         }
     }
 

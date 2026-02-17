@@ -65,11 +65,11 @@ symmTensor analyticalPlateHoleTractionTractionFvPatchVectorField::plateHoleSolut
 
 
     // Transformation to Cartesian coordinate system
-// #ifdef OPENFOAM_ORG
+#ifdef OPENFOAM_ORG
     sigma = ((cs.R().R() & sigma) & cs.R().R().T());
-// #else
-//     sigma = ((cs.R() & sigma) & cs.R().T());
-// #endif
+#else
+    sigma = ((cs.R() & sigma) & cs.R().T());
+#endif
 
     symmTensor S = symmTensor::zero;
 
@@ -124,18 +124,18 @@ analyticalPlateHoleTractionTractionFvPatchVectorField
     holeR_(stpvf.holeR_)
 {}
 
-// #ifndef OPENFOAM_ORG
-// analyticalPlateHoleTractionTractionFvPatchVectorField::
-// analyticalPlateHoleTractionTractionFvPatchVectorField
-// (
-//     const analyticalPlateHoleTractionTractionFvPatchVectorField& stpvf
-// )
-// :
-//     fixedValueFvPatchVectorField(stpvf),
-//     T_(stpvf.T_),
-//     holeR_(stpvf.holeR_)
-// {}
-// #endif
+#ifndef OPENFOAM_ORG
+analyticalPlateHoleTractionTractionFvPatchVectorField::
+analyticalPlateHoleTractionTractionFvPatchVectorField
+(
+    const analyticalPlateHoleTractionTractionFvPatchVectorField& stpvf
+)
+:
+    fixedValueFvPatchVectorField(stpvf),
+    T_(stpvf.T_),
+    holeR_(stpvf.holeR_)
+{}
+#endif
 
 analyticalPlateHoleTractionTractionFvPatchVectorField::
 analyticalPlateHoleTractionTractionFvPatchVectorField
@@ -228,9 +228,8 @@ void analyticalPlateHoleTractionTractionFvPatchVectorField::write(Ostream& os) c
 
     fvPatchVectorField::write(os);
 
-    writeEntry(os, "value", *this);
 
-        os.writeKeyword("farFieldTractionX")
+    os.writeKeyword("farFieldTractionX")
         << T_ << token::END_STATEMENT << nl;
 
     os.writeKeyword("holeRadius")

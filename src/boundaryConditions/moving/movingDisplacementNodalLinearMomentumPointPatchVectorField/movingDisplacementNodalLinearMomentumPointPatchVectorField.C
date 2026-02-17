@@ -23,8 +23,16 @@ License
 
 \*---------------------------------------------------------------------------*/
 
-#include "movingDisplacementNodalLinearMomentumPointPatchVectorField.H"
 
+#include "movingDisplacementNodalLinearMomentumPointPatchVectorField.H"
+#include "addToRunTimeSelectionTable.H"
+#include "transformField.H"
+#include "pointPatchFields.H"
+#include "pointBoundaryMesh.H"
+#include "pointMesh.H"
+#ifdef OPENFOAM_NOT_EXTEND
+    #include "Time.H"
+#endif
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 namespace Foam
@@ -59,9 +67,15 @@ movingDisplacementNodalLinearMomentumPointPatchVectorField
     uMax_(dict.lookup("displacement")),
     tEnd_(readScalar(dict.lookup("endTime")))
 {
-    pointPatchVectorField::operator=(vectorField("value", dict, p.size()));
+    fixedValuePointPatchVectorField::operator=(vectorField("value", dict, p.size()));
+            
+        //     fvPatchField<Type>::operator=
+        // (
+        //     Field<Type>("value", dict, p.size())
+        // );
     updateCoeffs();
 }
+
 
 
 movingDisplacementNodalLinearMomentumPointPatchVectorField::
@@ -70,7 +84,11 @@ movingDisplacementNodalLinearMomentumPointPatchVectorField
     const movingDisplacementNodalLinearMomentumPointPatchVectorField& ptf,
     const pointPatch& p,
     const DimensionedField<vector, pointMesh>& iF,
+#ifdef OPENFOAM_NOT_EXTEND
     const pointPatchFieldMapper& mapper
+#else
+    const PointPatchFieldMapper& mapper
+#endif
 )
 :
     fixedValuePointPatchVectorField(ptf, p, iF, mapper),
@@ -149,7 +167,11 @@ void movingDisplacementNodalLinearMomentumPointPatchVectorField::write
     os.writeKeyword("density") << rho_ << token::END_STATEMENT << nl;
     os.writeKeyword("displacement") << uMax_ << token::END_STATEMENT << nl;
     os.writeKeyword("endTime") << tEnd_ << token::END_STATEMENT << nl;
+#ifdef OPENFOAM_ORG
     writeEntry(os, "value", *this);
+#else
+    writeEntry("value", os);
+#endif
 }
 
 

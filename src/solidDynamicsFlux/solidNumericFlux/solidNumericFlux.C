@@ -235,7 +235,7 @@ Foam::solidNumericFlux::solidNumericFlux
 void Foam::solidNumericFlux::computeFlux()
 {
     const auto& owner = mesh_.owner();
-    const auto& neighbour = mesh_.neighbour();
+    // const auto& neighbour = mesh_.neighbour();
 
     // Get the face area vector
     // const surfaceVectorField& Sf = mesh_.Sf();
@@ -293,12 +293,12 @@ void Foam::solidNumericFlux::computeFlux()
    // Calculate fluxes at internal faces
     forAll (owner, faceI) 
     {
-        const label own = owner[faceI];
-        const label nei = neighbour[faceI];
+        // const label own = owner[faceI];
+        // const label nei = neighbour[faceI];
 
         // t_M_[faceI] =   P_[own] & N_[faceI];
 
-        t_M_[faceI] =   P_M_[faceI] & N_[faceI];
+        // t_M_[faceI] =   P_M_[faceI] & N_[faceI];
 
         // calculate fluxes with reconstructed primitive variables at faces
         pFlux_ -> evaluateFlux
@@ -318,6 +318,24 @@ void Foam::solidNumericFlux::computeFlux()
                 Up_[faceI],
                 Us_[faceI]
             );
+
+            //     pFlux_ -> evaluateFlux
+            // (
+            //     lmFlux_[faceI],
+            //     FFlux_[faceI],
+            //     lm_[nei],
+            //     lm_[own],
+            //     F_[nei],
+            //     F_[own],
+            //     P_[nei],
+            //     P_[own],
+            //     R_[faceI],
+            //     RTranspos_[faceI],
+            //     rho_.value(),
+            //     lambda_[faceI],
+            //     Up_[faceI],
+            //     Us_[faceI]
+            // );
     }
 
 
@@ -329,46 +347,53 @@ void Foam::solidNumericFlux::computeFlux()
         const fvPatch& curPatch = lm_.boundaryField()[patchi].patch();
 
         // Fluxes
+
+#ifdef OPENFOAM_NOT_EXTEND
         fvsPatchVectorField& pLmFlux = lmFlux_.boundaryFieldRef()[patchi];
         fvsPatchTensorField& pFFlux = FFlux_.boundaryFieldRef()[patchi];
+#else
+        fvsPatchVectorField& pLmFlux = lmFlux_.boundaryField()[patchi];
+        fvsPatchTensorField& pFFlux = FFlux_.boundaryField()[patchi];
+#endif
 
         
-       const labelList& fc =
-                        lm_.boundaryField()[patchi].patch().faceCells();
+    //    const labelList& fc =
+    //                     lm_.boundaryField()[patchi].patch().faceCells();
 
         if (curPatch.coupled())
         {
             // Coupled patch
-            const vectorField plmLeft  =
-                lm_.boundaryField()[patchi].patchInternalField();
+            // const vectorField plmLeft  =
+            //     lm_.boundaryField()[patchi].patchInternalField();
 
-            const vectorField plmRight =
-                lm_.boundaryField()[patchi].patchNeighbourField();
+            // const vectorField plmRight =
+            //     lm_.boundaryField()[patchi].patchNeighbourField();
 
-            const tensorField pFLeft  =
-                F_.boundaryField()[patchi].patchInternalField();
+            // const tensorField pFLeft  =
+            //     F_.boundaryField()[patchi].patchInternalField();
 
-            const tensorField pFRight =
-                F_.boundaryField()[patchi].patchNeighbourField();
+            // const tensorField pFRight =
+            //     F_.boundaryField()[patchi].patchNeighbourField();
 
-            const tensorField pPLeft  =
-                P_.boundaryField()[patchi].patchInternalField();
+            // const tensorField pPLeft  =
+            //     P_.boundaryField()[patchi].patchInternalField();
 
-            const tensorField pPRight =
-                P_.boundaryField()[patchi].patchNeighbourField();
+            // const tensorField pPRight =
+            //     P_.boundaryField()[patchi].patchNeighbourField();
 
 
 
             // Patch fields
+#ifdef OPENFOAM_NOT_EXTEND
             const fvsPatchVectorField& plm_P = lm_P_.boundaryFieldRef()[patchi];
             const fvsPatchTensorField& pP_P  = P_P_.boundaryFieldRef()[patchi];
             const fvsPatchTensorField& pF_P  = F_P_.boundaryFieldRef()[patchi];
-            const fvsPatchVectorField& pt_P  = t_P_.boundaryFieldRef()[patchi];
+            // const fvsPatchVectorField& pt_P  = t_P_.boundaryFieldRef()[patchi];
             
             const fvsPatchVectorField& plm_M = lm_M_.boundaryFieldRef()[patchi];
             const fvsPatchTensorField& pP_M = P_M_.boundaryFieldRef()[patchi];
             const fvsPatchTensorField& pF_M = F_M_.boundaryFieldRef()[patchi];
-            const fvsPatchVectorField& pt_M = t_M_.boundaryFieldRef()[patchi];
+            // const fvsPatchVectorField& pt_M = t_M_.boundaryFieldRef()[patchi];
 
             const fvsPatchScalarField& pUp = Up_.boundaryFieldRef()[patchi];
             const fvsPatchScalarField& pUs = Us_.boundaryFieldRef()[patchi];
@@ -376,21 +401,48 @@ void Foam::solidNumericFlux::computeFlux()
             
             // Face areas
             const fvsPatchTensorField& pR = R_.boundaryFieldRef()[patchi];
-            const fvsPatchTensorField& pRTranspos = RTranspos_.boundaryFieldRef()[patchi];
+            const fvsPatchTensorField& pRT = RTranspos_.boundaryFieldRef()[patchi];
+
+#else
+            // Patch fields
+            const fvsPatchVectorField& plm_P = lm_P_.boundaryField()[patchi];
+            const fvsPatchTensorField& pP_P  = P_P_.boundaryField()[patchi];
+            const fvsPatchTensorField& pF_P  = F_P_.boundaryField()[patchi];
+            // const fvsPatchVectorField& pt_P  = t_P_.boundaryField()[patchi];
             
+            const fvsPatchVectorField& plm_M = lm_M_.boundaryField()[patchi];
+            const fvsPatchTensorField& pP_M = P_M_.boundaryField()[patchi];
+            const fvsPatchTensorField& pF_M = F_M_.boundaryField()[patchi];
+            // const fvsPatchVectorField& pt_M = t_M_.boundaryField()[patchi];
+
+            const fvsPatchScalarField& pUp = Up_.boundaryField()[patchi];
+            const fvsPatchScalarField& pUs = Us_.boundaryField()[patchi];
+            const fvsPatchScalarField& pLmabda = lambda_.boundaryField()[patchi];
+            
+            // Face areas
+            const fvsPatchTensorField& pR = R_.boundaryField()[patchi];
+            const fvsPatchTensorField& pRT = RTranspos_.boundaryField()[patchi];
+#endif
             forAll (curPatch, facei)
             {
 
-                const label& curFC = fc[facei];
+                // const label& curFC = fc[facei];
                 
-            //    t_M_.boundaryFieldRef()[patchi][facei] =
+            //    t_M_.boundaryField()[patchi][facei] =
             //                          P_[curFC] & N_.boundaryField()[patchi][facei];
 
-               t_M_.boundaryFieldRef()[patchi][facei] =
-                                      pPLeft[facei] & N_.boundaryField()[patchi][facei];
 
-                    const tensor& R = R_.boundaryField()[patchi][facei];
-                    const tensor& RT = RTranspos_.boundaryField()[patchi][facei];
+
+// #ifdef OPENFOAM_NOT_EXTEND
+//                t_M_.boundaryFieldRef()[patchi][facei] =
+//                                       pPLeft[facei] & N_.boundaryField()[patchi][facei];
+// #else
+//                t_M_.boundaryField()[patchi][facei] =
+//                                       pPLeft[facei] & N_.boundaryField()[patchi][facei];
+// #endif
+
+                    // const tensor& R = R_.boundaryField()[patchi][facei];
+                    // const tensor& RT = RTranspos_.boundaryField()[patchi][facei];
 
                 pFlux_ -> evaluateFlux
                 (
@@ -402,15 +454,32 @@ void Foam::solidNumericFlux::computeFlux()
                     pF_M[facei],
                     pP_P[facei],
                     pP_M[facei],
-                    R,
-                    RT,
-
+                    pR[facei],
+                    pRT[facei],
                     rho_.value(),
                     pLmabda[facei],
                     pUp[facei],
                     pUs[facei]
 
                 );
+                //                 pFlux_ -> evaluateFlux
+                // (
+                //     pLmFlux[facei],
+                //     pFFlux[facei],
+                //     plmRight[facei],
+                //     plmLeft[facei],
+                //     pFRight[facei],
+                //     pFLeft[facei],
+                //     pPRight[facei],
+                //     pPLeft[facei],
+                //     pR[facei],
+                //     pRT[facei],
+                //     rho_.value(),
+                //     pLmabda[facei],
+                //     pUp[facei],
+                //     pUs[facei]
+
+                // );
             }
 
         }
@@ -427,31 +496,39 @@ void Foam::solidNumericFlux::computeFlux()
         const fvPatch& curPatch = lm_.boundaryField()[patchi].patch();
 
         // Fluxes
+#ifdef OPENFOAM_NOT_EXTEND
         fvsPatchVectorField& pLmFlux = lmFlux_.boundaryFieldRef()[patchi];
         fvsPatchTensorField& pFFlux = FFlux_.boundaryFieldRef()[patchi];
+#else
+        fvsPatchVectorField& pLmFlux = lmFlux_.boundaryField()[patchi];
+        fvsPatchTensorField& pFFlux = FFlux_.boundaryField()[patchi];
+#endif
 
     const labelList& fc =
                         lm_.boundaryField()[patchi].patch().faceCells();
                 
-        const vectorField plmLeft  = lm_.boundaryField()[patchi].patchInternalField();
-        const tensorField pPLeft  =  P_.boundaryField()[patchi].patchInternalField();
+        // const tensorField pPLeft  =  P_.boundaryField()[patchi].patchInternalField();
+        const fvsPatchTensorField& pP_M = P_M_.boundaryField()[patchi];
 
 
 
         if(!curPatch.coupled())
         {
             forAll(curPatch, facei)
-            {
-                const label& curFC = fc[facei];
-                
-            //    t_M_.boundaryFieldRef()[patchi][facei] =
-            //                          P_[curFC] & N_.boundaryField()[patchi][facei];
+            {                
+#ifdef OPENFOAM_NOT_EXTEND
+                t_M_.boundaryFieldRef()[patchi][facei] =
+                                      pP_M[facei] & N_.boundaryField()[patchi][facei];
+                // t_M_.boundaryFieldRef()[patchi][facei] =
+                //                       pPLeft[facei] & N_.boundaryField()[patchi][facei];
+                                      
+#else
+                t_M_.boundaryField()[patchi][facei] =
+                                      pP_M[facei] & N_.boundaryField()[patchi][facei];
+                // t_M_.boundaryField()[patchi][facei] =
+                //                       pPLeft[facei] & N_.boundaryField()[patchi][facei];
 
-                
-            //    lm_M_.boundaryFieldRef()[patchi][facei] =
-            //                          lm_[curFC];
-            t_M_.boundaryFieldRef()[patchi][facei] =
-                                      pPLeft[facei] & N_.boundaryField()[patchi][facei];
+#endif
 
 
                 pLmFlux[facei] =  
@@ -470,7 +547,14 @@ void Foam::solidNumericFlux::setRotationalMatrix()
 {
     
 // Loop through all faces in the mesh
-    const unallocLabelList& owner = mesh_.owner();
+
+
+#ifdef OPENFOAM_NOT_EXTEND
+    const labelList& owner = mesh_.owner();
+#else
+    const auto& owner = mesh_.owner();
+#endif
+
 
     forAll(owner, facei) 
     {
@@ -560,18 +644,26 @@ forAll (lm_.boundaryField(), patchI)
 {
     // if (mesh_.boundaryField()[patchI].coupled())
     // {
-        const fvPatch& curPatch = lm_.boundaryField()[patchI].patch();
+        // const fvPatch& curPatch = lm_.boundaryField()[patchI].patch();
 
         const labelList& fc =
             lm_.boundaryField()[patchI].patch().faceCells();
         
-        // const fvPatch& curPatch = lm_.boundaryFieldRef()[patchi].patch();
+        // const fvPatch& curPatch = lm_.boundaryField()[patchi].patch();
        
        
+
+#ifdef OPENFOAM_NOT_EXTEND
         const fvsPatchVectorField& pN = N_.boundaryField()[patchI];
          fvsPatchVectorField& pT1 = T1_.boundaryFieldRef()[patchI];
          fvsPatchVectorField& pT2 = T2_.boundaryFieldRef()[patchI];
          fvsPatchTensorField& pR = R_.boundaryFieldRef()[patchI];
+#else
+        const fvsPatchVectorField& pN = N_.boundaryField()[patchI];
+         fvsPatchVectorField& pT1 = T1_.boundaryField()[patchI];
+         fvsPatchVectorField& pT2 = T2_.boundaryField()[patchI];
+         fvsPatchTensorField& pR = R_.boundaryField()[patchI];
+#endif
 
 
         forAll (fc, facei)

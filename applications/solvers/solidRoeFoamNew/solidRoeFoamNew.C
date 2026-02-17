@@ -84,9 +84,11 @@ int main(int argc, char *argv[])
 
         #include "updateVariables.H"
 
+        uN = xN - XN;
+        
         if (runTime.outputTime())
         {
-            uN = xN - XN;
+
             uN.write();
 
             // u = x - C;
@@ -110,6 +112,8 @@ int main(int argc, char *argv[])
 
             // lm.write();
         }
+
+        // runTime.write();
 
 
             // const volVectorField diffLm

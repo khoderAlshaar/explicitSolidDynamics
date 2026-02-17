@@ -49,7 +49,7 @@ SourceFiles
 #include "mechanics.H"
 #include "operations.H"
 #include "gradientSchemes.H"
-#include "interpolationSchemes.H"
+// #include "interpolationSchemes.H"
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 namespace Foam
@@ -147,8 +147,9 @@ class solidNumericFlux
         surfaceVectorField t_M_;
 
         // Boundary values
-        volVectorField t_b_;
         volVectorField lm_b_;
+        volVectorField t_b_;
+
 
 
         // Fluxes

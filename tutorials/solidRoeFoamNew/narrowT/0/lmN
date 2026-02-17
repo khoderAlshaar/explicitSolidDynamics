@@ -2,51 +2,61 @@
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  7
+    \\  /    A nd           | Version:  6
      \\/     M anipulation  |
 \*---------------------------------------------------------------------------*/
 FoamFile
 {
     version     2.0;
     format      ascii;
-    class       volTensorField;
+    class       pointVectorField;
     location    "0";
-    object      P;
+    object      lmN;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensions      [1 -1 -2 0 0 0 0];
+dimensions      [1 -2 -1 0 0 0 0];
 
-internalField   uniform (0 0 0 0 0 0 0 0 0);
+internalField   uniform (0 0 0);
 
 boundaryField
 {
-    left
-    {
-        type            calculated;
-        value           uniform (0 0 0 0 0 0 0 0 0);
-    }
-    right
-    {
-        type            calculated;
-        value           uniform (0 0 0 0 0 0 0 0 0);
-    }
-    bottom
-    {
-        type            calculated;
-        value           uniform (0 0 0 0 0 0 0 0 0);
-    }
-    top
-    {
-        type            calculated;
-        value           uniform (0 0 0 0 0 0 0 0 0);
-    }
-    sides
-    {
-        type            calculated;
-        value           uniform (0 0 0 0 0 0 0 0 0);
-    }
-}
 
+    loading
+    {
+        type    zeroGradient;
+    }
+  
+    hole
+    {
+        type    zeroGradient;
+    }    
+    front
+    {
+        type    zeroGradient;
+    }  
+    tractionFree
+    {
+        type    zeroGradient;
+    }
+    fixed
+    {
+        type    fixedValue;
+        value   uniform (0 0 0);
+    }
+    
+    symmetricX
+    {
+        type    zeroGradient;
+    }
+   
+    symmetricZ
+    {
+        type    zeroGradient;
+    }
+   
+
+ 
+}
 
 // ************************************************************************* //

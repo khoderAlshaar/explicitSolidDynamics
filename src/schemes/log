@@ -1,0 +1,1021 @@
+wmake libso .
+g++ -std=c++11 -m64 -Dlinux64 -DWM_ARCH_OPTION=64 -DWM_DP -DWM_LABEL_SIZE=32 -Wall -Wextra -Wold-style-cast -Wnon-virtual-dtor -Wno-unused-parameter -Wno-invalid-offsetof -Wno-attributes -O3  -DNoRepository -ftemplate-depth-100 -I/home/khoder/myExplicitSolidDynamics/explicitSolidDynamics/src/schemes/../mathematics/lnInclude -I/opt/openfoam7/src/finiteVolume/lnInclude -IlnInclude -I. -I/opt/openfoam7/src/OpenFOAM/lnInclude -I/opt/openfoam7/src/OSspecific/POSIX/lnInclude   -fPIC -c gradientSchemes/gradientSchemes.C -o Make/linux64GccDPInt32Opt/gradientSchemes/gradientSchemes.o
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::distanceMatrix(Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&)’:
+gradientSchemes/gradientSchemes.C:182:46: error: passing ‘const Internal {aka const Foam::DimensionedField<Foam::Tensor<double>, Foam::volMesh>}’ as ‘this’ argument discards qualifiers [-fpermissive]
+     U.internalField() = inv(U.internalField());
+                                              ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/DimensionedField.H:389:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:44,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/DimensionedField.C:554:6: note:   in call to ‘void Foam::DimensionedField<Type, GeoMesh>::operator=(const Foam::tmp<Foam::DimensionedField<Type, GeoMesh> >&) [with Type = Foam::Tensor<double>; GeoMesh = Foam::volMesh]’
+ void DimensionedField<Type, GeoMesh>::operator=
+      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::distanceMatrixLocal(Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&) const’:
+gradientSchemes/gradientSchemes.C:265:51: error: passing ‘const Internal {aka const Foam::DimensionedField<Foam::Tensor<double>, Foam::volMesh>}’ as ‘this’ argument discards qualifiers [-fpermissive]
+     Ainv.internalField() = inv(dCd.internalField());
+                                                   ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/DimensionedField.H:389:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:44,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/DimensionedField.C:554:6: note:   in call to ‘void Foam::DimensionedField<Type, GeoMesh>::operator=(const Foam::tmp<Foam::DimensionedField<Type, GeoMesh> >&) [with Type = Foam::Tensor<double>; GeoMesh = Foam::volMesh]’
+ void DimensionedField<Type, GeoMesh>::operator=
+      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gradientSchemes/gradientSchemes.C:196:29: warning: unused variable ‘lmN_’ [-Wunused-variable]
+     const pointVectorField& lmN_ = db.lookupObject<pointVectorField> ("lmN");
+                             ^~~~
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::reconstruct(Foam::GeometricField<double, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Vector<double>, Foam::fvPatchField, Foam::volMesh>&, Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>&)’:
+gradientSchemes/gradientSchemes.C:666:75: error: assignment of read-only location ‘(&(&(& Up)->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::boundaryField())->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::Boundary::<anonymous>.Foam::FieldField<Foam::fvsPatchField, double>::<anonymous>.Foam::PtrList<Foam::fvsPatchField<double> >::<anonymous>.Foam::UPtrList<Foam::fvsPatchField<double> >::operator[](patchID))->Foam::fvsPatchField<double>::<anonymous>.Foam::Field<double>::<anonymous>.Foam::List<double>::<anonymous>.Foam::UList<double>::operator[](facei)’
+                     & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                                                                           ^
+gradientSchemes/gradientSchemes.C:670:74: error: assignment of read-only location ‘(&(&(& Um)->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::boundaryField())->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::Boundary::<anonymous>.Foam::FieldField<Foam::fvsPatchField, double>::<anonymous>.Foam::PtrList<Foam::fvsPatchField<double> >::<anonymous>.Foam::UPtrList<Foam::fvsPatchField<double> >::operator[](patchID))->Foam::fvsPatchField<double>::<anonymous>.Foam::Field<double>::<anonymous>.Foam::List<double>::<anonymous>.Foam::UList<double>::operator[](facei)’
+                     & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                                                                          ^
+gradientSchemes/gradientSchemes.C:687:70: error: assignment of read-only location ‘(&(&(& Um)->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::boundaryField())->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::Boundary::<anonymous>.Foam::FieldField<Foam::fvsPatchField, double>::<anonymous>.Foam::PtrList<Foam::fvsPatchField<double> >::<anonymous>.Foam::UPtrList<Foam::fvsPatchField<double> >::operator[](patchID))->Foam::fvsPatchField<double>::<anonymous>.Foam::Field<double>::<anonymous>.Foam::List<double>::<anonymous>.Foam::UList<double>::operator[](facei)’
+                 & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                                                                      ^
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::reconstruct(const Foam::GeometricField<Foam::Vector<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, Foam::GeometricField<Foam::Vector<double>, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<Foam::Vector<double>, Foam::fvsPatchField, Foam::surfaceMesh>&)’:
+gradientSchemes/gradientSchemes.C:741:75: error: passing ‘const Foam::Vector<double>’ as ‘this’ argument discards qualifiers [-fpermissive]
+                     & (XF_.boundaryField()[patchID][facei] - X_nei[facei]));
+                                                                           ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/vector.H:39:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:35,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Vector.H:58:7: note:   in call to ‘Foam::Vector<double>& Foam::Vector<double>::operator=(Foam::Vector<double>&&)’
+ class Vector
+       ^~~~~~
+gradientSchemes/gradientSchemes.C:745:74: error: passing ‘const Foam::Vector<double>’ as ‘this’ argument discards qualifiers [-fpermissive]
+                     & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                                                                          ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/vector.H:39:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:35,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Vector.H:58:7: note:   in call to ‘Foam::Vector<double>& Foam::Vector<double>::operator=(Foam::Vector<double>&&)’
+ class Vector
+       ^~~~~~
+gradientSchemes/gradientSchemes.C:757:70: error: passing ‘const Foam::Vector<double>’ as ‘this’ argument discards qualifiers [-fpermissive]
+                 & (XF_.boundaryField()[patchID][facei] - X_[bCellID]));
+                                                                      ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/vector.H:39:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:35,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Vector.H:58:7: note:   in call to ‘Foam::Vector<double>& Foam::Vector<double>::operator=(Foam::Vector<double>&&)’
+ class Vector
+       ^~~~~~
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::reconstruct(Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, Foam::GeometricField<Foam::Tensor<double>, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<Foam::Tensor<double>, Foam::fvsPatchField, Foam::surfaceMesh>&)’:
+gradientSchemes/gradientSchemes.C:889:65: error: no match for ‘operator=’ (operand types are ‘const Foam::Tensor<double>’ and ‘Foam::tensor {aka Foam::Tensor<double>}’)
+                     tensor(reconsX_nei, reconsY_nei, reconsZ_nei);
+                                                                 ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::VectorSpace<Foam::Tensor<Cmpt2>, Cmpt2, 9>&) [with Cmpt2 = double; Cmpt = double] <near match>
+ inline void Foam::Tensor<Cmpt>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&&) <near match>
+ class MatrixSpace
+       ^~~~~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(const Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SphericalTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SphericalTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SphericalTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SymmTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SymmTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SymmTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::Vector<Foam::Vector<Cmpt> >&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const Vector<Vector<Cmpt>>& tr)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::Vector<Foam::Vector<double> >&’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note: candidate: template<template<class, unsigned char <anonymous>, unsigned char <anonymous> > class Block2, unsigned char BRowStart, unsigned char BColStart> void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(const Block2<Form, BRowStart, BColStart>&) [with Block2 = Block2; unsigned char BRowStart = BRowStart; unsigned char BColStart = BColStart; Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+         inline void operator=
+                     ^~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note:   template argument deduction/substitution failed:
+gradientSchemes/gradientSchemes.C:889:65: note:   candidate expects 3 arguments, 1 provided
+                     tensor(reconsX_nei, reconsY_nei, reconsZ_nei);
+                                                                 ^
+gradientSchemes/gradientSchemes.C:889:65: note:   ‘Foam::tensor {aka Foam::Tensor<double>}’ is not derived from ‘const Block2<Foam::Tensor<double>, BRowStart, BColStart>’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:322:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note: candidate: void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(Foam::zero) [with Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+ inline void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘Foam::zero’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(const Foam::Tensor<double>&) <near match>
+ class Tensor
+       ^~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(Foam::Tensor<double>&&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+gradientSchemes/gradientSchemes.C:907:53: error: no match for ‘operator=’ (operand types are ‘const Foam::Tensor<double>’ and ‘Foam::tensor {aka Foam::Tensor<double>}’)
+                     tensor(reconsX, reconsY, reconsZ);
+                                                     ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::VectorSpace<Foam::Tensor<Cmpt2>, Cmpt2, 9>&) [with Cmpt2 = double; Cmpt = double] <near match>
+ inline void Foam::Tensor<Cmpt>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&&) <near match>
+ class MatrixSpace
+       ^~~~~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(const Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SphericalTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SphericalTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SphericalTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SymmTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SymmTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SymmTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::Vector<Foam::Vector<Cmpt> >&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const Vector<Vector<Cmpt>>& tr)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::Vector<Foam::Vector<double> >&’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note: candidate: template<template<class, unsigned char <anonymous>, unsigned char <anonymous> > class Block2, unsigned char BRowStart, unsigned char BColStart> void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(const Block2<Form, BRowStart, BColStart>&) [with Block2 = Block2; unsigned char BRowStart = BRowStart; unsigned char BColStart = BColStart; Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+         inline void operator=
+                     ^~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note:   template argument deduction/substitution failed:
+gradientSchemes/gradientSchemes.C:907:53: note:   candidate expects 3 arguments, 1 provided
+                     tensor(reconsX, reconsY, reconsZ);
+                                                     ^
+gradientSchemes/gradientSchemes.C:907:53: note:   ‘Foam::tensor {aka Foam::Tensor<double>}’ is not derived from ‘const Block2<Foam::Tensor<double>, BRowStart, BColStart>’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:322:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note: candidate: void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(Foam::zero) [with Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+ inline void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘Foam::zero’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(const Foam::Tensor<double>&) <near match>
+ class Tensor
+       ^~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(Foam::Tensor<double>&&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+gradientSchemes/gradientSchemes.C:933:49: error: no match for ‘operator=’ (operand types are ‘const Foam::Tensor<double>’ and ‘Foam::tensor {aka Foam::Tensor<double>}’)
+                 tensor(reconsX, reconsY, reconsZ);
+                                                 ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::VectorSpace<Foam::Tensor<Cmpt2>, Cmpt2, 9>&) [with Cmpt2 = double; Cmpt = double] <near match>
+ inline void Foam::Tensor<Cmpt>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&&) <near match>
+ class MatrixSpace
+       ^~~~~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(const Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SphericalTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SphericalTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SphericalTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SymmTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SymmTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SymmTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::Vector<Foam::Vector<Cmpt> >&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const Vector<Vector<Cmpt>>& tr)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::Vector<Foam::Vector<double> >&’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note: candidate: template<template<class, unsigned char <anonymous>, unsigned char <anonymous> > class Block2, unsigned char BRowStart, unsigned char BColStart> void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(const Block2<Form, BRowStart, BColStart>&) [with Block2 = Block2; unsigned char BRowStart = BRowStart; unsigned char BColStart = BColStart; Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+         inline void operator=
+                     ^~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note:   template argument deduction/substitution failed:
+gradientSchemes/gradientSchemes.C:933:49: note:   candidate expects 3 arguments, 1 provided
+                 tensor(reconsX, reconsY, reconsZ);
+                                                 ^
+gradientSchemes/gradientSchemes.C:933:49: note:   ‘Foam::tensor {aka Foam::Tensor<double>}’ is not derived from ‘const Block2<Foam::Tensor<double>, BRowStart, BColStart>’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:322:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note: candidate: void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(Foam::zero) [with Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+ inline void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘Foam::zero’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(const Foam::Tensor<double>&) <near match>
+ class Tensor
+       ^~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(Foam::Tensor<double>&&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::reconstruct(Foam::GeometricField<double, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Vector<double>, Foam::fvPatchField, Foam::volMesh>&, Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<double, Foam::fvPatchField, Foam::volMesh>&)’:
+gradientSchemes/gradientSchemes.C:1102:49: error: assignment of read-only location ‘(&(&(& Um)->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::boundaryField())->Foam::GeometricField<double, Foam::fvsPatchField, Foam::surfaceMesh>::Boundary::<anonymous>.Foam::FieldField<Foam::fvsPatchField, double>::<anonymous>.Foam::PtrList<Foam::fvsPatchField<double> >::<anonymous>.Foam::UPtrList<Foam::fvsPatchField<double> >::operator[](patchI))->Foam::fvsPatchField<double>::<anonymous>.Foam::Field<double>::<anonymous>.Foam::List<double>::<anonymous>.Foam::UList<double>::operator[](faceI)’
+             Um.boundaryField()[patchI][faceI] = Ub;
+                                                 ^~
+gradientSchemes/gradientSchemes.C:1103:49: error: assignment of read-only location ‘(&(&(& U)->Foam::GeometricField<double, Foam::fvPatchField, Foam::volMesh>::boundaryField())->Foam::GeometricField<double, Foam::fvPatchField, Foam::volMesh>::Boundary::<anonymous>.Foam::FieldField<Foam::fvPatchField, double>::<anonymous>.Foam::PtrList<Foam::fvPatchField<double> >::<anonymous>.Foam::UPtrList<Foam::fvPatchField<double> >::operator[](patchI))->Foam::fvPatchField<double>::<anonymous>.Foam::Field<double>::<anonymous>.Foam::List<double>::<anonymous>.Foam::UList<double>::operator[](faceI)’
+             U.boundaryField()[patchI][faceI]  = Ub;
+                                                 ^~
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::reconstruct(Foam::GeometricField<Foam::Vector<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, Foam::GeometricField<Foam::Vector<double>, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<Foam::Vector<double>, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<Foam::Vector<double>, Foam::fvPatchField, Foam::volMesh>&)’:
+gradientSchemes/gradientSchemes.C:1262:49: error: passing ‘const Foam::Vector<double>’ as ‘this’ argument discards qualifiers [-fpermissive]
+                 vector(reconsX, reconsY, reconsZ);
+                                                 ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/vector.H:39:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:35,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Vector.H:58:7: note:   in call to ‘Foam::Vector<double>& Foam::Vector<double>::operator=(Foam::Vector<double>&&)’
+ class Vector
+       ^~~~~~
+gradientSchemes/gradientSchemes.C:1265:49: error: passing ‘const Foam::Vector<double>’ as ‘this’ argument discards qualifiers [-fpermissive]
+                 vector(reconsX, reconsY, reconsZ);
+                                                 ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/vector.H:39:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:35,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Vector.H:58:7: note:   in call to ‘Foam::Vector<double>& Foam::Vector<double>::operator=(Foam::Vector<double>&&)’
+ class Vector
+       ^~~~~~
+gradientSchemes/gradientSchemes.C: In member function ‘void Foam::gradientSchemes::reconstruct(Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, const Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&, Foam::GeometricField<Foam::Tensor<double>, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<Foam::Tensor<double>, Foam::fvsPatchField, Foam::surfaceMesh>&, Foam::GeometricField<Foam::Tensor<double>, Foam::fvPatchField, Foam::volMesh>&)’:
+gradientSchemes/gradientSchemes.C:1407:49: error: no match for ‘operator=’ (operand types are ‘const Foam::Tensor<double>’ and ‘Foam::tensor {aka Foam::Tensor<double>}’)
+                 tensor(reconsX, reconsY, reconsZ);
+                                                 ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::VectorSpace<Foam::Tensor<Cmpt2>, Cmpt2, 9>&) [with Cmpt2 = double; Cmpt = double] <near match>
+ inline void Foam::Tensor<Cmpt>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&&) <near match>
+ class MatrixSpace
+       ^~~~~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(const Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SphericalTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SphericalTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SphericalTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SymmTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SymmTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SymmTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::Vector<Foam::Vector<Cmpt> >&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const Vector<Vector<Cmpt>>& tr)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::Vector<Foam::Vector<double> >&’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note: candidate: template<template<class, unsigned char <anonymous>, unsigned char <anonymous> > class Block2, unsigned char BRowStart, unsigned char BColStart> void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(const Block2<Form, BRowStart, BColStart>&) [with Block2 = Block2; unsigned char BRowStart = BRowStart; unsigned char BColStart = BColStart; Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+         inline void operator=
+                     ^~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note:   template argument deduction/substitution failed:
+gradientSchemes/gradientSchemes.C:1407:49: note:   candidate expects 3 arguments, 1 provided
+                 tensor(reconsX, reconsY, reconsZ);
+                                                 ^
+gradientSchemes/gradientSchemes.C:1407:49: note:   ‘Foam::tensor {aka Foam::Tensor<double>}’ is not derived from ‘const Block2<Foam::Tensor<double>, BRowStart, BColStart>’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:322:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note: candidate: void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(Foam::zero) [with Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+ inline void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘Foam::zero’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(const Foam::Tensor<double>&) <near match>
+ class Tensor
+       ^~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(Foam::Tensor<double>&&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+gradientSchemes/gradientSchemes.C:1410:49: error: no match for ‘operator=’ (operand types are ‘const Foam::Tensor<double>’ and ‘Foam::tensor {aka Foam::Tensor<double>}’)
+                 tensor(reconsX, reconsY, reconsZ);
+                                                 ^
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::VectorSpace<Foam::Tensor<Cmpt2>, Cmpt2, 9>&) [with Cmpt2 = double; Cmpt = double] <near match>
+ inline void Foam::Tensor<Cmpt>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:359:13: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&&) <near match>
+ class MatrixSpace
+       ^~~~~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note: candidate: Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>& Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>::operator=(const Foam::MatrixSpace<Foam::Tensor<double>, double, 3, 3>&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:56:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:231:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SphericalTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SphericalTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:369:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SphericalTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::SymmTensor<Cmpt>&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const SymmTensor<Cmpt>& st)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:378:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::SymmTensor<double>&’
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note: candidate: void Foam::Tensor<Cmpt>::operator=(const Foam::Vector<Foam::Vector<Cmpt> >&) [with Cmpt = double]
+ inline void Foam::Tensor<Cmpt>::operator=(const Vector<Vector<Cmpt>>& tr)
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/TensorI.H:387:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘const Foam::Vector<Foam::Vector<double> >&’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note: candidate: template<template<class, unsigned char <anonymous>, unsigned char <anonymous> > class Block2, unsigned char BRowStart, unsigned char BColStart> void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(const Block2<Form, BRowStart, BColStart>&) [with Block2 = Block2; unsigned char BRowStart = BRowStart; unsigned char BColStart = BColStart; Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+         inline void operator=
+                     ^~~~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:302:21: note:   template argument deduction/substitution failed:
+gradientSchemes/gradientSchemes.C:1410:49: note:   candidate expects 3 arguments, 1 provided
+                 tensor(reconsX, reconsY, reconsZ);
+                                                 ^
+gradientSchemes/gradientSchemes.C:1410:49: note:   ‘Foam::tensor {aka Foam::Tensor<double>}’ is not derived from ‘const Block2<Foam::Tensor<double>, BRowStart, BColStart>’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpace.H:322:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:45,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note: candidate: void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=(Foam::zero) [with Form = Foam::Tensor<double>; Cmpt = double; unsigned char Mrows = 3; unsigned char Ncols = 3]
+ inline void Foam::MatrixSpace<Form, Cmpt, Mrows, Ncols>::operator=
+             ^~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/MatrixSpaceI.H:444:13: note:   no known conversion for argument 1 from ‘Foam::tensor {aka Foam::Tensor<double>}’ to ‘Foam::zero’
+In file included from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensorI.H:27:0,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/SymmTensor.H:155,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/symmTensor.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/fieldTypes.H:37,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/flipOp.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBaseTemplates.C:29,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/mapDistributeBase.H:488,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.C:30,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/Field.H:339,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/scalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionSet.H:46,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedType.H:40,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedScalar.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/dimensionedTypes.H:31,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricField.H:43,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricScalarField.H:38,
+                 from /opt/openfoam7/src/OpenFOAM/lnInclude/GeometricFields.H:34,
+                 from /opt/openfoam7/src/finiteVolume/lnInclude/volFields.H:37,
+                 from gradientSchemes/gradientSchemes.H:38,
+                 from gradientSchemes/gradientSchemes.C:26:
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(const Foam::Tensor<double>&) <near match>
+ class Tensor
+       ^~~~~~
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note: candidate: Foam::Tensor<double>& Foam::Tensor<double>::operator=(Foam::Tensor<double>&&) <near match>
+/opt/openfoam7/src/OpenFOAM/lnInclude/Tensor.H:62:7: note:   passing ‘const Foam::Tensor<double>*’ as ‘this’ argument discards qualifiers
+/opt/openfoam7/wmake/rules/General/transform:25: recipe for target 'Make/linux64GccDPInt32Opt/gradientSchemes/gradientSchemes.o' failed
+make: *** [Make/linux64GccDPInt32Opt/gradientSchemes/gradientSchemes.o] Error 1

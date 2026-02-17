@@ -156,7 +156,11 @@ void symmetricLinearMomentumFvPatchVectorField::write(Ostream& os) const
 {
     fvPatchVectorField::write(os);
     os.writeKeyword("traction") << t_P_ << token::END_STATEMENT << nl;
+#ifdef OPENFOAM_ORG
     writeEntry(os, "value", *this);
+#else
+    writeEntry("value", os);
+#endif
 }
 
 

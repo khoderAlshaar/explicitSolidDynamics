@@ -63,6 +63,12 @@ SourceFiles
 #include "fixedValuePointPatchFields.H"
 #include "addToRunTimeSelectionTable.H"
 #include "volFields.H"
+#ifdef OPENFOAM_NOT_EXTEND
+    #include "pointPatchFieldMapper.H"
+#else
+    #include "PointPatchFieldMapper.H"
+#endif
+
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -120,7 +126,12 @@ public:
             const movingDisplacementNodalLinearMomentumPointPatchVectorField&,
             const pointPatch&,
             const DimensionedField<vector, pointMesh>&,
+#ifdef OPENFOAM_NOT_EXTEND
             const pointPatchFieldMapper&
+#else
+            const PointPatchFieldMapper&
+#endif
+            
         );
 
         //- Construct as copy
@@ -139,7 +150,6 @@ public:
                 )
             );
         }
-
         //- Construct as copy setting internal field reference
         movingDisplacementNodalLinearMomentumPointPatchVectorField
         (
